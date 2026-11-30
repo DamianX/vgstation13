@@ -38,12 +38,14 @@
 	var/cover //icon_state of the book
 
 /datum/cachedbook/proc/LoadFromRow(var/list/row)
+	//The library database is shared between rounds and may hold rows saved before uploads were checked.
+	//These fields are printed as they are in every catalogue listing, so tags are taken out as they are loaded.
 	id = row["id"]
-	author = row["author"]
-	title = row["title"]
-	category = row["category"]
+	author = strip_html_simple(row["author"])
+	title = strip_html_simple(row["title"])
+	category = strip_html_simple(row["category"])
 	ckey = row["ckey"]
-	description = row["description"]
+	description = strip_html_simple(row["description"])
 	if("content" in row)
 		content = row["content"]
 	programmatic=0
