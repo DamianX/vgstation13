@@ -156,8 +156,9 @@ var/list/all_GPS_list = list()
 				to_chat(usr, "<span class='caution'>You need to have the GPS in your hand to do that!</span>")
 				return TRUE
 			var/new_tag = params["new_tag"]
-			if(!new_tag)
+			if(!new_tag || !istext(new_tag))
 				return TRUE
+			new_tag = sanitize(new_tag) //same as the tag prompt of the old interface
 			if(length(new_tag) > 5)
 				to_chat(usr, "<span class='caution'>The tag must have a maximum of five characters!</span>")
 			else
