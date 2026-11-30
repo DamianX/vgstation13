@@ -55,16 +55,23 @@
 	if(.)
 		return
 
+	//The ref comes from the client: it only counts if it is one of the exosuits this console lists.
+	var/obj/mecha/M = get_tracked_mecha(params["ref"])
+	if(!M)
+		return TRUE
+
 	switch(action)
 		if("message")
-			var/obj/mecha/M = locate(params["ref"])
 			var/message = params["mechamessage"]
-			var/actualmessage = strip_html_properly(message)
+			if(!istext(message))
+				return TRUE
+			var/actualmessage = trim(strip_html_simple(message, MAX_MESSAGE_LEN))
+			if(!actualmessage)
+				return TRUE
 			M.occupant_message(actualmessage)
 			to_chat(usr, "<span class='warning'>You send a message to [M].</span>")
 		if("lockdown")
 			if(allowed(usr))
-				var/obj/mecha/M = locate(params["ref"])
 				M.state = !M.state
 				M.log_message("Emergency maintenance protocols [M.state?"activated":"deactivated"].",1)
 				if(M.occupant)
@@ -77,7 +84,6 @@
 				to_chat(usr, "<span class='warning'>Access Denied.</span>")
 		if("shock")
 			if(allowed(usr))
-				var/obj/mecha/M = locate(params["ref"])
 				to_chat(usr, "<span class='warning'>You detonate [M].</span>")
 				message_admins("[key_name_admin(usr)] [formatJumpTo(usr)] overloaded [M] [formatJumpTo(M)] using an exosuit control console.")
 				log_game("[key_name_admin(usr)] overloaded [M] using an exosuit control console.")
@@ -95,6 +101,18 @@
 			else
 				to_chat(usr, "<span class='warning'>Access Denied.</span>")
 	return TRUE
+
+//Returns the exosuit a ref points to, provided it carries a tracking beacon. Otherwise returns null.
+/obj/machinery/computer/mecha/proc/get_tracked_mecha(var/mecha_ref)
+	if(!istext(mecha_ref))
+		return null
+	var/obj/mecha/M = locate(mecha_ref)
+	if(!istype(M))
+		return null
+	for(var/obj/item/mecha_parts/mecha_tracking/TR in mech_tracking_beacons)
+		if(TR.in_mecha() == M)
+			return M
+	return null
 
 /obj/item/mecha_parts/mecha_tracking
 	name = "Exosuit tracking beacon"
