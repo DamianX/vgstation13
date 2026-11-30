@@ -25,11 +25,14 @@
 		return
 	if(!customname)
 		customname = "Nanotrasen Update"
+	input = copytext(input, 1, MAX_PAPER_MESSAGE_LEN)
+	//Papers and the communications console render HTML, so the player's text is escaped before it is stored in them.
+	var/report_text = replacetext(html_encode(input), "\n", "<br>")
 	for (var/obj/machinery/computer/communications/C in machines)
 		if(! (C.stat & (FORCEDISABLE|BROKEN|NOPOWER) ) )
 			var/obj/item/weapon/paper/P = new /obj/item/weapon/paper( C.loc )
 			P.name = "'[command_name()] Update.'"
-			P.info = input
+			P.info = report_text
 			P.update_icon()
 			C.messagetitle.Add("[command_name()] Update")
 			C.messagetext.Add(P.info)
