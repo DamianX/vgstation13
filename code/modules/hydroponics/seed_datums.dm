@@ -480,6 +480,8 @@ var/global/list/gene_tag_masks = list()   // Gene obfuscation for delicious tria
 				(consume_gasses    		? consume_gasses    	: 0),
 				(gas_absorb             ? gas_absorb            : 0)
 			)
+		else
+			return 0 //Not a gene. The tag can be anything a client puts in a link, and it gets written on the disk's label.
 	return (P ? P : 0)
 
 //This may be a new line. Update the global if it is.

@@ -510,10 +510,15 @@ What a mess.*/
 				temp=null
 				switch(href_list["choice"])
 					if ("Change Rank")
-						if (active1)
+						//The rank is whatever the client's link says, and it ends up printed in the crew manifest.
+						//Only the jobs this console offers are accepted.
+						var/list/all_jobs = get_all_jobs()
+						if (active1 && (href_list["rank"] in all_jobs))
 							active1.fields["rank"] = href_list["rank"]
-							if(href_list["rank"] in get_all_jobs())
-								active1.fields["real_rank"] = href_list["real_rank"]
+							var/new_real_rank = href_list["real_rank"]
+							if(new_real_rank && !(new_real_rank in all_jobs))
+								new_real_rank = null
+							active1.fields["real_rank"] = new_real_rank
 
 					if ("Change Criminal Status")
 						if (active2)

@@ -205,7 +205,7 @@
 
 
 	if(href_list["operation"])
-		create_log("has performed action: [href_list["operation"]].", usr)
+		create_log("has performed action: [html_encode(href_list["operation"])].", usr)
 		switch(href_list["operation"])
 
 			if("release")

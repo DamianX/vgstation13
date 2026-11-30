@@ -387,9 +387,10 @@ var/init_station_funds = 0
 			if("create_account")
 				creating_new_account = 1
 			if("finalise_create_account")
-				var/account_name = href_list["holder_name"]
+				//The name is typed into a form on the client, and every screen that lists accounts prints it.
+				var/account_name = trim(strip_html_simple(href_list["holder_name"], MAX_NAME_LEN))
 				var/starting_funds = max(text2num(href_list["starting_funds"]), 0)
-				if ((station_account.money - starting_funds) > 0)
+				if (account_name && (station_account.money - starting_funds) > 0)
 					station_account.money -= starting_funds
 					if(starting_funds >0)
 						//Create a transaction log entry if you need to
