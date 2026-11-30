@@ -1,0 +1,113 @@
+/**
+ * GPT-inspired pAI theme: clean neutral surfaces, rounded controls and a
+ * restrained green accent.
+ */
+
+.theme-gpt:root {
+  --font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+
+  // Base
+  --color-base: hsl(0, 0%, 98%);
+  --color-section: hsla(0, 0%, 0%, 0.04);
+  --color-secondary: hsl(0, 0%, 92%);
+  --color-text: hsl(0, 0%, 8%);
+  --color-label: hsl(0, 0%, 40%);
+  --color-primary: hsl(160, 84%, 39%);
+  --color-good: hsl(160, 70%, 35%);
+  --color-average: hsl(35, 92%, 45%);
+  --color-bad: hsl(0, 72%, 48%);
+  --color-action: var(--color-primary);
+  --border-primary-saturation: 0;
+  --border-primary-lightness: 78;
+  --border-primary-alpha: 0.55;
+  --base-gradient-spread: 0;
+  --border-radius-unit: 1.25rem;
+  --color-border: hsla(0, 0%, 0%, 0.1);
+  --color-border-dark: hsla(0, 0%, 0%, 0.15);
+  --color-scrollbar-base: hsl(0, 0%, 90%);
+  --color-scrollbar-thumb: hsl(0, 0%, 70%);
+  --candystripe-odd: hsla(0, 0%, 0%, 0.04);
+
+  // Components
+  --button-color: var(--color-text);
+  --button-background-default: hsl(0, 0%, 100%);
+  --button-background-selected: hsl(160, 70%, 88%);
+  --button-background-caution: hsl(35, 95%, 90%);
+  --button-background-danger: hsl(0, 80%, 92%);
+  --button-border-radius: 0.75rem;
+  --input-background: hsl(0, 0%, 100%);
+  --input-color: var(--color-text);
+  --input-border-color: hsla(0, 0%, 0%, 0.2);
+  --input-border-radius: 0.5rem;
+  --dropdown-menu-background: hsl(0, 0%, 100%);
+  --dropdown-menu-color: var(--color-text);
+  --dropdown-menu-border: 1px solid hsla(0, 0%, 0%, 0.1);
+  --dropdown-menu-border-radius: 0.75rem;
+  --tab-background-selected: hsl(160, 70%, 90%);
+  --tab-color: var(--color-text-translucent);
+  --tab-color-selected: var(--color-primary);
+  --progress-bar-background: hsla(0, 0%, 0%, 0.08);
+  --progress-bar-fill: var(--color-primary);
+  --notice-box-background: hsl(45, 80%, 90%);
+  --notice-box-color: var(--color-text);
+  --section-background: hsla(0, 0%, 0%, 0.03);
+  --section-title-color: var(--color-text);
+  --section-separator-color: hsla(0, 0%, 0%, 0.08);
+  --tooltip-background-lightness: 98;
+  --tooltip-color: var(--color-text);
+  --color-hyperlink: hsl(160, 84%, 28%);
+  --color-hyperlink-visited: hsl(160, 40%, 32%);
+  --color-hyperlink-new: hsl(0, 70%, 40%);
+
+  .Layout__content {
+    background-image: none;
+    background-color: var(--color-base);
+  }
+
+  .Section {
+    border-radius: var(--border-radius-large);
+  }
+
+  .TitleBar__title,
+  .Section__title {
+    font-weight: 600;
+  }
+
+  // Keep the pAI nav controls readable on the light surface.
+  .Button {
+    background-color: #ffffff;
+    color: #141414;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    text-transform: none;
+
+    &:hover {
+      background-color: #f2f2f2;
+      color: #141414;
+    }
+
+    &--selected {
+      background-color: #cbf6e8;
+      color: #0b5f47;
+    }
+  }
+
+  .Dropdown__control {
+    background-color: #ffffff;
+    color: #141414;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+  }
+
+  .Dropdown__selected-text,
+  .Dropdown__icon {
+    color: #141414;
+  }
+
+  .ProgressBar {
+    background-color: rgba(0, 0, 0, 0.08);
+    border-color: rgba(0, 0, 0, 0.15);
+  }
+
+  .ProgressBar__fill {
+    background-color: var(--color-primary);
+  }
+}

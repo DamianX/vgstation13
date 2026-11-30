@@ -1,0 +1,200 @@
+.paios {
+  position: relative;
+  font-family: var(--font-family-mono);
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.55);
+
+  &::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    pointer-events: none;
+    opacity: 0.45;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0,
+      rgba(0, 0, 0, 0) 2px,
+      rgba(0, 0, 0, 0.3) 3px,
+      rgba(0, 0, 0, 0.3) 4px
+    );
+  }
+}
+
+.paios .Section__title,
+.paios-nav__category,
+.paios-footer {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.paios .Section__content {
+  text-shadow: 0 0 2px rgba(80, 255, 120, 0.35);
+}
+
+.paios-statusline {
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--color-base);
+  text-transform: uppercase;
+}
+
+.paios-prompt,
+.paios-cursor {
+  color: inherit;
+}
+
+.paios .paios-prompt,
+.paios .paios-cursor {
+  color: var(--color-good);
+}
+
+.paios-meter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: 0.85em;
+}
+
+.paios-meter__bar {
+  flex: 1;
+  height: 0.8em;
+  border: 1px solid var(--color-primary);
+  background-color: rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.paios-meter__fill {
+  height: 100%;
+  background-color: var(--color-primary);
+}
+
+// QtWebEngine mangles the relative-color Window gradient used by several
+// themes, which inverts the content and freezes the meter fill. The flat
+// base color is what those themes intend.
+.Window:has(.paios-content) {
+  background-image: none;
+}
+
+.paios-content {
+  background-color: var(--color-base);
+}
+
+// LabeledList labels use the relative-color `label` helper, which QtWebEngine
+// washes out on light themes. Use the theme text color at reduced opacity.
+.paios-content .LabeledList__cell.color-label {
+  color: var(--color-text) !important;
+  opacity: 0.72;
+}
+
+.paios-meter__value {
+  flex: 1;
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.paios-nav__category {
+  margin-top: 8px;
+  margin-bottom: 2px;
+  padding-bottom: 1px;
+  color: var(--color-label);
+  border-bottom: 1px solid var(--color-base);
+  font-size: 0.85em;
+}
+
+.paios .paios-nav__item {
+  min-height: 0;
+  padding: 1px 4px;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  text-align: left;
+  justify-content: flex-start;
+  text-transform: uppercase;
+  font-family: var(--font-family-mono);
+  letter-spacing: 0.4px;
+}
+
+.paios .paios-nav__item:hover {
+  background: rgba(80, 255, 120, 0.12);
+}
+
+.paios .paios-nav__item--active {
+  color: #eaffea;
+  background: rgba(80, 255, 120, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(120, 255, 150, 0.55);
+}
+
+.paios-cursor {
+  display: inline-block;
+  width: 1.2em;
+}
+
+.paios-footer {
+  margin-top: 10px;
+  padding-top: 4px;
+  border-top: 1px solid var(--color-base);
+  color: var(--color-label);
+  font-size: 0.8em;
+}
+
+// ntos_lightmode leaves the default Nanotrasen wallpaper in place, which
+// makes the light surface unreadable.
+.theme-ntos_lightmode .paios-content {
+  background-color: var(--color-base);
+  background-image: none;
+  color-scheme: light;
+}
+
+.theme-ntos_lightmode
+  .paios-content
+  .Button--color--default:not(.Button--selected) {
+  background-color: #f7f7f7;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  color: var(--color-text);
+}
+
+.theme-ntos_lightmode .paios-content .Dropdown__control {
+  background-color: #f7f7f7;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  color: var(--color-text);
+}
+
+.theme-ntos_lightmode .paios-content .Dropdown__selected-text,
+.theme-ntos_lightmode .paios-content .Dropdown__icon {
+  color: var(--color-text);
+}
+
+// Several themes' titlebar variables resolve to out-of-gamut colors in
+// QtWebEngine, leaving the title or eye invisible. Keep the pAI titlebar on
+// the flat theme base and use the theme text color for all of its children.
+.Window:has(.paios-content) .TitleBar {
+  background-color: var(--color-base);
+  color: var(--color-text);
+}
+
+.Window:has(.paios-content) .TitleBar__title,
+.Window:has(.paios-content) .TitleBar__statusIcon,
+.Window:has(.paios-content) .TitleBar__close {
+  color: var(--color-text) !important;
+}
+
+// Hackerman relies on relative-color button backgrounds that older embedded
+// browsers do not resolve, leaving black text without a background.
+.theme-hackerman .paios-content .Button--color--default:not(.Button--selected) {
+  background-color: var(--button-background-default);
+}
+
+.theme-hackerman
+  .paios-content
+  .Button--color--default:not(.Button--selected):hover {
+  background-color: var(--button-background-default);
+  filter: brightness(1.15);
+}
+
+.theme-hackerman .paios-content .Button--selected {
+  background-color: var(--button-background-selected);
+  color: var(--color-text-fixed-black);
+}
