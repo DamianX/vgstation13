@@ -81,7 +81,7 @@
 				updateUsrDialog()
 				return
 
-			var/reason = input(M, "We aren't looking to hire new agents right now, but you are free to make a case for why we should hire you.", "Cover e-mail", "You should hire me because...")
+			var/reason = copytext(sanitize(input(M, "We aren't looking to hire new agents right now, but you are free to make a case for why we should hire you.", "Cover e-mail", "You should hire me because...")), 1, MAX_MESSAGE_LEN)
 			if (!reason)
 				temptext = ""
 				return

@@ -62,7 +62,7 @@
 		return
 
 	if(href_list["notify_admin"])
-		message_admins("Incoming notification from the custom computer '[src]' [formatJumpTo(src)] (sent by [key_name(usr)]): [href_list["notify_admin"]]")
+		message_admins("Incoming notification from the custom computer '[src]' [formatJumpTo(src)] (sent by [key_name(usr)]): [html_encode(href_list["notify_admin"])]")
 
 	if(href_list["notify_user"])
 		to_chat(usr, "[bicon(src)][href_list["notify_user"]]")

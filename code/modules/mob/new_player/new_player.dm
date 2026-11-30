@@ -546,7 +546,7 @@
 /proc/voting_age_check(var/mob/M,var/list/href_list)
 	if(href_list["votepollid"] && href_list["votetype"])
 		if(M.client && !M.client.holder && M.client.player_age < 30)
-			message_admins("[key_name(M)] attempted to vote in poll # [href_list["votepollid"]] despite their player age of [M.client.player_age].")
+			message_admins("[key_name(M)] attempted to vote in poll # [text2num(href_list["votepollid"])] despite their player age of [M.client.player_age].")
 			return TRUE
 
 /mob/new_player/proc/LateChoices()
