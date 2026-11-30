@@ -210,8 +210,11 @@
 	else
 		usr.set_machine(src)
 		if(href_list["add"])
+			//The tag is printed on this console's screen and written into its links, so it is kept to plain characters.
+			var/static/regex/unsafe_tag_characters = regex(@"[^A-Za-z0-9 _.\-]", "g")
 			var/new_id_tag = input("Enter a new id_tag", "Mass Driver Controls", "id_tag")
-			if(!(new_id_tag in id_tags))
+			new_id_tag = trim(copytext(unsafe_tag_characters.Replace("[new_id_tag]", ""), 1, MAX_NAME_LEN))
+			if(new_id_tag && !(new_id_tag in id_tags))
 				id_tags += new_id_tag
 				solo_sync(new_id_tag)
 		if(href_list["remove"])
@@ -264,7 +267,7 @@
 						else
 							M.close()
 		if(href_list["rename"])
-			var/new_title = input("Enter a new title", "[name]", "[name]")
+			var/new_title = copytext(sanitize(input("Enter a new title", "[name]", "[name]")), 1, MAX_NAME_LEN)
 			if(new_title)
 				name = new_title
 		updateUsrDialog()

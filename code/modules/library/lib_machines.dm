@@ -295,10 +295,20 @@ var/global/datum/library_catalog/library_catalog = new()
 	if(.)
 		return
 
+	//Same rules as renaming a book with a pen. The name and author end up on the book, in its window,
+	// and in the library database if it is uploaded, so they can't be allowed to carry HTML.
 	if(href_list["name"])
-		book_name = input(usr,"Set a book name","Book name",book_name)
+		var/new_name = reject_bad_text(stripped_input(usr, "Set a book name", "Book name", book_name, MAX_NAME_LEN))
+		if(new_name)
+			book_name = new_name
+		else
+			to_chat(usr, "<span class='warning'>The title is invalid.</span>")
 	else if(href_list["author"])
-		book_author = input(usr,"Set a book author","Book author",book_author)
+		var/new_author = trim(stripped_input(usr, "Set a book author", "Book author", book_author, MAX_NAME_LEN))
+		if(new_author)
+			book_author = new_author
+		else
+			to_chat(usr, "<span class='warning'>The name is invalid.</span>")
 	else if(href_list["icon"])
 		book_state = "book[href_list["icon"]]"
 		var/icon_num = text2num(href_list["icon"])
