@@ -172,6 +172,9 @@ For the main html chat area
 	var/data = list2json(deets)
 	ehjax_send(data = data)
 
+#define MAX_COOKIE_HISTORY_ROWS 10 //Each row costs a ban lookup. The chat itself keeps fewer than this.
+#define MAX_COOKIE_FIELD_LEN 64
+
 //Called by client, sent data to investigate (cookie history so far)
 /datum/chatOutput/proc/analyzeClientData(cookie = "")
 	if(!cookie)
@@ -181,13 +184,22 @@ For the main html chat area
 		var/list/connData = json2list(cookie)
 		if (connData && islist(connData) && connData.len > 0 && connData["connData"])
 			src.connectionHistory = connData["connData"] //lol fuck
+			if (!islist(src.connectionHistory))
+				return
 			var/list/found = new()
-			for (var/i = src.connectionHistory.len; i >= 1; i--)
+			//The cookie is written by the client, so nothing in it can be trusted: it is capped, and every field is made
+			// safe to print before it gets anywhere near the ban check, the logs or the admins' chat.
+			for (var/i = src.connectionHistory.len; i >= max(1, src.connectionHistory.len - (MAX_COOKIE_HISTORY_ROWS - 1)); i--)
 				var/list/row = src.connectionHistory[i]
-				if (!row || row.len < 3 || (!row["ckey"] && !row["compid"] && !row["ip"])) //Passed malformed history object
+				if (!islist(row) || row.len < 3 || (!row["ckey"] && !row["compid"] && !row["ip"])) //Passed malformed history object
 					return
-				if (world.IsBanned(row["ckey"], row["ip"], row["compid"], "goonchat"))
-					found = row
+				var/list/clean_row = list(
+					"ckey" = ckey("[row["ckey"]]"),
+					"ip" = html_encode(copytext("[row["ip"]]", 1, MAX_COOKIE_FIELD_LEN)),
+					"compid" = html_encode(copytext("[row["compid"]]", 1, MAX_COOKIE_FIELD_LEN)),
+				)
+				if (world.IsBanned(clean_row["ckey"], clean_row["ip"], clean_row["compid"], "goonchat"))
+					found = clean_row
 					break
 
 			//Uh oh this fucker has a history of playing on a banned account!!
@@ -206,6 +218,9 @@ For the main html chat area
 				send2admindiscord("**[key_name(src.owner)] has a cookie from a banned account! (Matched: [found["ckey"]]) [available_admins ? "" : "No non-AFK admins online"]**", !available_admins)
 
 	cookieSent = 1
+
+#undef MAX_COOKIE_HISTORY_ROWS
+#undef MAX_COOKIE_FIELD_LEN
 
 //Called by js client every 60 seconds
 /datum/chatOutput/proc/ping()

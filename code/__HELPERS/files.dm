@@ -21,6 +21,7 @@
 	var/path = "data/logs/"
 	if((root != path) && (root != (path + "runtime/")))
 		root = path
+	path = root //start in, and stay inside, the folder that was asked for
 	for(var/i=0, i<max_iterations, i++)
 		var/list/choices = flist(path)
 		if(path != root)

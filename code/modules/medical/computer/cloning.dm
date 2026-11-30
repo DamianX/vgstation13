@@ -328,6 +328,11 @@
 			src.temp = "Save error."
 			src.updateUsrDialog()
 			return
+		//The save type comes from the link and is shown back on the console's screen.
+		if (!(href_list["save_disk"] in list("ui", "ue", "se")))
+			src.temp = "Save error."
+			src.updateUsrDialog()
+			return
 
 		// DNA2 makes things a little simpler.
 		src.diskette.buf=src.active_record.Clone() //Copy the record, not just the reference to it

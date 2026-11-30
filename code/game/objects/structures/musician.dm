@@ -169,7 +169,7 @@
 		"repeat" = repeat,
 		"ticklag" = world.tick_lag,
 		"bpm" = round(600 / tempo),
-		"lines" = json_encode(lines),
+		"lines" = html_encode(json_encode(lines)), //the template puts this in the page and reads it back as text, so it must survive being parsed as HTML
 		"src" = "\ref[src]", //needed to create buttons in the js
 		"octave" = live_octave_base,
 		"show_playhelp" = show_playhelp,

@@ -253,7 +253,7 @@ var/init_station_funds = 0
 
 		dat += {"<i>[machine_id]</i><br>
 			Confirm identity: <a href='?src=\ref[src];choice=insert_card'>[held_card ? held_card : "-----"]</a><br>"}
-		if(access_level > 0 || isAdminGhost(user) || is_malf_owner(user))
+		if(has_database_access(user))
 
 			dat += {"<a href='?src=\ref[src];toggle_activated=1'>[activated ? "Disable" : "Enable"] remote access</a><br>
 				Combined department and personnel budget is currently [station_allowance+station_bonus+station_funding] credits. A total of [global.requested_payroll_amount] credits were requested during the last payroll cycle.<br>"}
@@ -376,20 +376,32 @@ var/init_station_funds = 0
 		to_chat(user, "<span class='warning'>You disable the security checks of [src].</span>")
 	return
 
+//Whether this user may see and change the accounts: an authorised card is in the reader (or the checks are emagged off),
+// or they are an admin ghost or the malfunctioning AI that owns this machine.
+/obj/machinery/account_database/proc/has_database_access(var/mob/user)
+	return access_level > 0 || isAdminGhost(user) || is_malf_owner(user)
+
 /obj/machinery/account_database/Topic(var/href, var/href_list)
 	if(..())
 		return 1
-	if(href_list["toggle_activated"])
+	//The screen only offers these actions to someone with access, but a link can be sent without the screen.
+	//Inserting or removing a card is the one thing anybody may do.
+	var/has_access = has_database_access(usr)
+	if(href_list["toggle_activated"] && has_access)
 		activated = !activated
 
 	if(href_list["choice"])
+		if(href_list["choice"] != "insert_card" && !has_access)
+			attack_hand(usr)
+			return 1
 		switch(href_list["choice"])
 			if("create_account")
 				creating_new_account = 1
 			if("finalise_create_account")
-				var/account_name = href_list["holder_name"]
+				//The name is typed into a form on the client, and every screen that lists accounts prints it.
+				var/account_name = trim(strip_html_simple(href_list["holder_name"], MAX_NAME_LEN))
 				var/starting_funds = max(text2num(href_list["starting_funds"]), 0)
-				if ((station_account.money - starting_funds) > 0)
+				if (account_name && (station_account.money - starting_funds) > 0)
 					station_account.money -= starting_funds
 					if(starting_funds >0)
 						//Create a transaction log entry if you need to

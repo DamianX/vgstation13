@@ -186,7 +186,8 @@
 
 /mob/living/simple_animal/hostile/blobspore/domesticated/attackby(obj/item/W, mob/user)
 	if (istype(W, /obj/item/weapon/pen/) || istype(W, /obj/item/toy/crayon))
-		var/new_name = input(user, "Set a new name for your friend!", "Spore name change", src.name)
-		src.name = new_name
+		var/new_name = copytext(sanitize(input(user, "Set a new name for your friend!", "Spore name change", src.name)), 1, MAX_NAME_LEN)
+		if(new_name)
+			src.name = new_name
 	else
 		..()

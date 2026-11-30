@@ -119,8 +119,10 @@
 			if("change_id")
 				var/attempt_code = text2num(input("Re-enter the current EFTPOS access code", "Confirm EFTPOS code"))
 				if(attempt_code == access_code)
-					eftpos_name = input("Enter a new terminal ID for this device", "Enter new EFTPOS ID") + " EFTPOS scanner"
-					print_reference()
+					var/new_id = trim(strip_html_simple(input("Enter a new terminal ID for this device", "Enter new EFTPOS ID"), MAX_NAME_LEN))
+					if(new_id)
+						eftpos_name = new_id + " EFTPOS scanner"
+						print_reference()
 				else
 					to_chat(usr, "[bicon(src)] <span class='warning'>Incorrect code entered.</span>")
 			if("link_account")
@@ -133,7 +135,9 @@
 				else
 					to_chat(usr, "[bicon(src)] <span class='warning'>Unable to connect to accounts database.</span>")
 			if("trans_purpose")
-				transaction_purpose = input("Enter reason for EFTPOS transaction", "Transaction purpose")
+				var/new_purpose = input("Enter reason for EFTPOS transaction", "Transaction purpose")
+				if(!isnull(new_purpose))
+					transaction_purpose = strip_html_simple(new_purpose) //shown on this device's screen as it is
 			if("trans_value")
 				var/try_num = input("Enter amount for EFTPOS transaction", "Transaction amount") as num
 				if(try_num < 0)
