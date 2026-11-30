@@ -172,9 +172,12 @@
 	else
 		bantype_sql = "bantype = '[bantype_str]'"
 
-	var/sql = "SELECT id FROM erro_ban WHERE ckey = '[ckey]' AND [bantype_sql] AND (unbanned is null OR unbanned = false)"
+	//ckey and job can come straight from an admin's href, so they are bound as parameters and never written into the SQL.
+	var/list/sql_args = list("ckey" = "[ckey]")
+	var/sql = "SELECT id FROM erro_ban WHERE ckey = :ckey AND [bantype_sql] AND (unbanned is null OR unbanned = false)"
 	if(job)
-		sql += " AND job = '[job]'"
+		sql += " AND job = :job"
+		sql_args["job"] = "[job]"
 
 	if(!SSdbcore.Connect())
 		return
@@ -182,7 +185,7 @@
 	var/ban_id
 	var/ban_number = 0 //failsafe
 
-	var/datum/DBQuery/query = SSdbcore.NewQuery(sql)
+	var/datum/DBQuery/query = SSdbcore.NewQuery(sql, sql_args)
 	if(!query.Execute())
 		message_admins("Error: [query.ErrorMsg()]")
 		log_sql("Error: [query.ErrorMsg()]")
@@ -301,7 +304,12 @@
 	if(!check_rights(R_BAN))
 		return
 
-	var/sql = "SELECT ckey FROM erro_ban WHERE id = [id]"
+	if(istext(id))
+		id = text2num(id)
+	if(!isnum(id))
+		return
+
+	var/sql = "SELECT ckey FROM erro_ban WHERE id = :id"
 
 	if(!SSdbcore.Connect())
 		return
@@ -309,7 +317,7 @@
 	var/ban_number = 0 //failsafe
 
 	var/pckey
-	var/datum/DBQuery/query = SSdbcore.NewQuery(sql)
+	var/datum/DBQuery/query = SSdbcore.NewQuery(sql, list("id" = id))
 	if(!query.Execute())
 		message_admins("Error: [query.ErrorMsg()]")
 		log_sql("Error: [query.ErrorMsg()]")
@@ -334,10 +342,15 @@
 	var/unban_computerid = src.owner:computer_id
 	var/unban_ip = src.owner:address
 
-	var/sql_update = "UPDATE erro_ban SET unbanned = 1, unbanned_datetime = Now(), unbanned_ckey = '[unban_ckey]', unbanned_computerid = '[unban_computerid]', unbanned_ip = '[unban_ip]' WHERE id = [id]"
+	var/sql_update = "UPDATE erro_ban SET unbanned = 1, unbanned_datetime = Now(), unbanned_ckey = :unban_ckey, unbanned_computerid = :unban_computerid, unbanned_ip = :unban_ip WHERE id = :id"
 	message_admins("[key_name_admin(usr)] has lifted [pckey]'s ban.",1)
 
-	var/datum/DBQuery/query_update = SSdbcore.NewQuery(sql_update)
+	var/datum/DBQuery/query_update = SSdbcore.NewQuery(sql_update, list(
+		"unban_ckey" = "[unban_ckey]",
+		"unban_computerid" = "[unban_computerid]",
+		"unban_ip" = "[unban_ip]",
+		"id" = id,
+	))
 	if(!query_update.Execute())
 		message_admins("Error: [query_update.ErrorMsg()]")
 		log_sql("Error: [query_update.ErrorMsg()]")
