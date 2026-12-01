@@ -1,7 +1,7 @@
 // Copyright (c) 2020 /vg/station coders
 // SPDX-License-Identifier: MIT
 
-import { Box, Button, Flex, Icon, LabeledList, Modal, Section } from 'tgui-core/components';
+import { Button, Flex, Icon, LabeledList, Modal, Section } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -12,7 +12,8 @@ type Device = {
 }
 
 type Data = {
-  pai?: Boolean,
+  /** Set when the device is a pAI's own: the tint of that pAI's display. */
+  pai?: string | null,
   emped: Boolean,
   transmitting: Boolean,
   gpstag: String,
@@ -43,7 +44,7 @@ export const Gps = (props) => {
   return (
     <Window
       title="Global Positioning System"
-      theme={data.pai ? 'retro_green' : undefined}
+      theme={data.pai ? `paios_${data.pai}` : undefined}
       width={470}
       height={500}>
       {!!emped && (
@@ -58,20 +59,7 @@ export const Gps = (props) => {
           </Flex>
         </Modal>
       )}
-      <Window.Content className={data.pai ? 'paios' : undefined} scrollable>
-        {!!data.pai && (
-          <Section title="NT pAI-OS">
-            <Box className="paios-statusline">
-              <Box>
-                <span className="paios-prompt">❯</span> POSITIONING SYSTEM
-              </Box>
-              <Box className="paios-meter">
-                <span>TAG</span>
-                <span className="paios-meter__value">{gpstag}</span>
-              </Box>
-            </Box>
-          </Section>
-        )}
+      <Window.Content scrollable>
         {!transmitting && (
           <Section
             title="Settings">

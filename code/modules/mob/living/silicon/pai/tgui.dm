@@ -13,6 +13,10 @@
 /mob/living/silicon/pai/ui_data(mob/user)
 	var/list/data = list()
 	data["name"] = name
+	data["time"] = worldtime2text()
+	data["dead"] = isDead()
+	data["silenced"] = silence_time ? max(0, round((silence_time - world.time) / 10)) : 0
+	data["emotion"] = card.emotions[card.emotion]
 	data["ram"] = ram
 	data["screen"] = screen || "main"
 	data["subscreen"] = subscreen ? subscreen : 0
@@ -87,15 +91,20 @@
 
 	return data
 
+/mob/living/silicon/pai/ui_static_data(mob/user)
+	var/list/data = list()
+	var/list/emotions = list()
+	for(var/emotion in card.emotions)
+		emotions += list(list("name" = emotion, "state" = card.emotions[emotion]))
+	data["emotions"] = emotions
+	return data
+
 /mob/living/silicon/pai/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
 	if(.)
 		return
 
 	switch(action)
-		if("refresh")
-			return TRUE
-
 		if("set_theme")
 			var/new_theme = params["theme"]
 			if(new_theme in pai_ui_themes)
@@ -354,8 +363,8 @@
 			radio.attack_self(usr)
 			return TRUE
 
-		if("image")
-			card.setEmotion()
+		if("set_emotion")
+			card.setEmotion(params["emotion"])
 			return TRUE
 
 		if("newscaster")

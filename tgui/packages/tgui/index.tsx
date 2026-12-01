@@ -8,10 +8,6 @@
 import './styles/main.scss';
 import './styles/themes/abductor.scss';
 import './styles/themes/cardtable.scss';
-import './styles/themes/claude.scss';
-import './styles/themes/claude_dark.scss';
-import './styles/themes/gpt.scss';
-import './styles/themes/gpt_dark.scss';
 import './styles/themes/spookyconsole.scss';
 import './styles/themes/hackerman.scss';
 import './styles/themes/malfunction.scss';
@@ -24,6 +20,7 @@ import './styles/themes/ntOS95.scss';
 import './styles/themes/ntos_synth.scss';
 import './styles/themes/ntos_terminal.scss';
 import './styles/themes/ntos_spooky.scss';
+import './styles/themes/paios.scss';
 import './styles/themes/paper.scss';
 import './styles/themes/retro.scss';
 import './styles/themes/retro_green.scss';

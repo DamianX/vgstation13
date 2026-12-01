@@ -1,16 +1,11 @@
+// Backlight tints of the card's display. Each one is a paios_* theme in tgui/packages/tgui/styles/themes/paios.scss.
 var/global/list/pai_ui_themes = list(
-	"retro_green",
-	"gpt",
-	"gpt_dark",
-	"claude",
-	"claude_dark",
-	"ntos",
-	"ntos_darkmode",
-	"ntos_lightmode",
-	"neutral",
+	"green",
+	"amber",
+	"ice",
+	"ember",
+	"mono",
 	"paper",
-	"syndicate",
-	"hackerman",
 )
 
 /mob/living/silicon/pai
@@ -41,7 +36,7 @@ var/global/list/pai_ui_themes = list(
 // Various software-specific vars
 
 	var/temp				// General error reporting text contained here will typically be shown once and cleared
-	var/pai_ui_theme = "retro_green"	// TGUI theme selected by the pAI player
+	var/pai_ui_theme = "green"	// Display tint selected by the pAI player, one of pai_ui_themes
 	var/screen				// Which screen our main window displays
 	var/subscreen			// Which specific function of the main screen is being displayed
 	var/pai_bioscan			// Cached host bioscan text; refreshed by the medical screen action
