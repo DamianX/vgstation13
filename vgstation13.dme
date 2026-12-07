@@ -3157,6 +3157,7 @@
 #include "code\datums\ai\_ai_abilities.dm"
 #include "code\datums\ai\_ai_behaviors_basic.dm"
 #include "code\datums\ai\_ai_controller.dm"
+#include "code\datums\ai\_ai_interval.dm"
 #include "code\datums\ai\_ai_bt_viewer.dm"
 #include "code\datums\ai\behavior_tree_test.dm"
 // Test consumer only: keep the mob out of production builds (it would otherwise
