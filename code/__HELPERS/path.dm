@@ -21,7 +21,7 @@ var/global/jps_chase_searches = 0
  * Arguments:
  * * path_caller: The movable atom that's trying to find the path
  * * end: What we're trying to path to. It doesn't matter if this is a turf or some other atom, we're gonna just path to the turf it's on anyway
- * * max_distance: Max steps to search (default: 30). Must be > 0; 0 is a zero budget, not infinite.
+ * * max_distance: Max steps to search (default: 30). 0 means no limit.
  * * mintargetdistance: Minimum distance to the target before path returns, could be used to get near a target, but not right to it - for an AI mob with a gun, for example.
  * * id: An ID card representing what access we have and what doors we can open. Its location relative to the pathing atom is irrelevant
  * * simulated_only: Whether we consider turfs without atmos simulation (AKA do we want to ignore space)
@@ -343,7 +343,7 @@ var/global/jps_chase_searches = 0
 		else
 			sources[current_turf] = original_turf
 
-		if(parent_node && parent_node.number_tiles + steps_taken > max_distance)
+		if(max_distance && parent_node && parent_node.number_tiles + steps_taken > max_distance)
 			return
 
 		var/interesting = FALSE // have we found a forced neighbor that would make us add this turf to the open list?
@@ -420,7 +420,7 @@ var/global/jps_chase_searches = 0
 		else
 			sources[current_turf] = original_turf
 
-		if(parent_node.number_tiles + steps_taken > max_distance)
+		if(max_distance && parent_node.number_tiles + steps_taken > max_distance)
 			return
 
 		var/interesting = FALSE // have we found a forced neighbor that would make us add this turf to the open list?
