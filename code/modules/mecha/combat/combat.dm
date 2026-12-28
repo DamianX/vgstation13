@@ -40,11 +40,11 @@
 				var/mob/living/carbon/human/H = target
 				target_zone = H.get_organ(pick(LIMB_CHEST, LIMB_CHEST, LIMB_CHEST, LIMB_HEAD)) //Mech attacks too unwieldly to directly target
 			var/armor_reduction = 0 //Disabled, use = M.run_armor_check(target_zone, "melee") to have this enabled
+			src.occupant_message("You hit [target].")
+			src.visible_message("<span class='red'><b>[src.name] hits [target].</b></span>") //Before Paralyse(), as a paralysed victim cannot see it
 			if (prob(50))//this is still busted but now you have a chance to get out of stunlock
 				M.Paralyse(1)
 			M.apply_damage(rand(force/2, force), damtype, target_zone, armor_reduction, 0, 0) //handles all the damage specifics such as updatehealth()
-			src.occupant_message("You hit [target].")
-			src.visible_message("<span class='red'><b>[src.name] hits [target].</b></span>")
 			add_logs(src.occupant, M, "mech punched", object = src.name, addition = "([formatLocation(src)])")
 		else
 			step_away(M,src)

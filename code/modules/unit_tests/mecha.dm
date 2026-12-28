@@ -1037,3 +1037,39 @@
 	if(P.probing)
 		TEST_FAIL("The failed probe left its probing flag set.")
 	A.go_out()
+
+// Counts the messages it could see, since a mob without a client discards them.
+/mob/living/carbon/human/unit_test_punch_witness
+	var/messages_seen = 0
+
+/mob/living/carbon/human/unit_test_punch_witness/show_message(msg, type, alt, alt_type, mob/speaker, atom/source)
+	if(!is_blind())
+		messages_seen++
+
+/datum/unit_test/mecha_punch_message/start()
+	var/obj/mecha/combat/durand/mech = allocate(/obj/mecha/combat/durand, get_test_turf(2, 2))
+	var/mob/living/carbon/human/pilot = allocate(/mob/living/carbon/human, mech)
+	var/mob/living/carbon/human/unit_test_punch_witness/victim = allocate(/mob/living/carbon/human/unit_test_punch_witness)
+	mech.occupant = pilot
+	mech.force = 0 // The victim has to survive this
+	pilot.a_intent = I_HURT
+	var/paralysed = FALSE
+	for(var/i in 1 to 20)
+		victim.SetParalysis(0)
+		victim.forceMove(get_test_turf(3, 2)) // A punch knocks them away
+		victim.messages_seen = 0
+		mech.melee_action(victim)
+		paralysed ||= victim.paralysis
+		if(victim.messages_seen != 1)
+			TEST_FAIL("Punch [i], which [victim.paralysis ? "paralysed" : "did not paralyse"] its victim, showed them [victim.messages_seen] messages instead of one.")
+	mech.occupant = null
+	TEST_ASSERT(paralysed, "None of the punches paralysed the victim, so this test proves nothing.")
+
+/datum/unit_test/ai_paralysis_wears_off/start()
+	var/mob/living/silicon/ai/ai = allocate(/mob/living/silicon/ai, run_loc_bottom_left, null, null, TRUE)
+	ai.Paralyse(2)
+	TEST_ASSERT(ai.is_blind(), "The AI was not paralysed, so this test proves nothing.")
+	ai.Life()
+	TEST_ASSERT_EQUAL(ai.paralysis, 1, "One Life() did not take one off the AI's paralysis.")
+	ai.Life()
+	TEST_ASSERT(!ai.is_blind(), "The AI is still blind after its paralysis should have worn off.")

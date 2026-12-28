@@ -160,6 +160,8 @@
 		return
 	if(stunned > 0)
 		stunned -= 1
+	if(paralysis > 0)
+		paralysis -= 1
 	if(say_mute)
 		say_mute = max(say_mute-1, 0)
 	if(ear_deaf)
