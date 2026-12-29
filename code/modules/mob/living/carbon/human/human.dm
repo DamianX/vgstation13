@@ -1780,6 +1780,10 @@ var/datum/record_organ //This is just a dummy proc, not storing any variables he
 		if(eyes && istype(eyes) && !(eyes.status & ORGAN_CUT_AWAY))
 			return 1
 	return 0
+/mob/living/carbon/human/has_blindness_disability()
+	if(species && !species.has_organ["eyes"]) //They see via something else, see handle_regular_status_updates()
+		return FALSE
+	return ..()
 /mob/living/carbon/human/singularity_act()
 	if(src.flags & INVULNERABLE)
 		return 0

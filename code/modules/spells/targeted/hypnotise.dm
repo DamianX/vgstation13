@@ -41,7 +41,7 @@
 	var/target = targets[1]
 
 	var/mob/living/carbon/C = target
-	if ((C.sdisabilities & BLIND) || (C.sight & BLIND))
+	if (C.has_blindness_disability() || (C.sight & BLIND))
 		to_chat(user, "<span class='warning'>\The [C] is blind!</span>")
 		return TRUE
 	var/success = C.vampire_affected(user.mind)
