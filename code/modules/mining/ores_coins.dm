@@ -400,7 +400,7 @@
 
 /obj/item/stack/ore/attempt_heating(atom/A, mob/user)
 	var/temperature = A.is_hot()
-	if(temperature && temperature > melt_temperature)
+	if(temperature && temperature >= melt_temperature)
 		var/list/recipes = list()
 		for(var/recipe in typesof(/datum/smelting_recipe) - /datum/smelting_recipe)
 			recipes += new recipe()
