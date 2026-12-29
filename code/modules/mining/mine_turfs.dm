@@ -501,8 +501,7 @@ var/list/icon_state_to_appearance = list()
 	nitrogen = 0.01
 	temperature = TCMB
 	//icon_plating = "asteroid"
-	var/dug = 0       //0 = has not yet been dug, 1 = has already been dug
-	var/sand_type = /obj/item/stack/ore/glass
+	sand_type = /obj/item/stack/ore/glass
 	plane = PLATING_PLANE
 	overlay_state = "roidfloor_overlay"
 	base_icon_state = "asteroid"
@@ -614,14 +613,6 @@ var/list/icon_state_to_appearance = list()
 	if(dug && ispath(sand_type, /obj/item/stack/ore/glass))
 		icon_state = "asteroid_dug"
 		overlays.Cut()
-
-/turf/unsimulated/floor/asteroid/proc/gets_dug()
-	if(dug)
-		return
-	drop_stack(sand_type, src, 5)
-	dug = 1
-	//icon_plating = "asteroid_dug"
-	update_icon()
 
 //***Simulated version of asteroid floors for use inside of stations (roidstation)***
 
