@@ -59,6 +59,11 @@
 	to_chat(antag.current, "<span class='info'><a HREF='?src=\ref[antag.current];getwiki=[wikiroute]'>(Wiki Guide)</a></span>")
 	antag.current << sound('sound/effects/vampire_intro.ogg')
 
+/datum/role/legacy_cultist/PostMindTransfer(var/mob/living/new_character, var/mob/living/old_character)
+	. = ..()
+	if (issilicon(new_character)) // The role is dropped on borging, but Drop() only takes the language from the new body
+		old_character.remove_language(LANGUAGE_CULT)
+
 /datum/role/legacy_cultist/Drop()
 	// The parent proc clears antag, so remember the mob before calling it.
 	var/mob/M = antag ? antag.current : null

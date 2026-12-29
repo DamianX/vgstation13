@@ -26,6 +26,7 @@
 	brainmob.real_name = H.real_name
 	if(istype(H) && H.dna)
 		brainmob.dna = H.dna.Clone()
+	H.copy_languages_to_brain(brainmob)
 
 	if (isbrain(H))
 		var/mob/living/carbon/brain/otherbrain = H
@@ -73,6 +74,7 @@
 		target.ghostize()
 
 	if(brainmob)
+		brainmob.give_languages_to(target)
 		if(brainmob.mind)
 			brainmob.mind.transfer_to(target)
 		else
