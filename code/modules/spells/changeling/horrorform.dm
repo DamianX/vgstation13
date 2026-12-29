@@ -93,6 +93,7 @@
 	user.transferImplantsTo(O)
 	user.transferBorers(O)
 	O.dna = user.dna.Clone()
+	O.copy_dna_data_to_blood_reagent()
 
 	user.dna = null
 	O.real_name = chosen_dna.real_name

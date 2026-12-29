@@ -353,6 +353,7 @@
 		new_human.languages |= L.player_languages()
 		L.transfer_player_spells(new_human)
 	new_human.generate_name()
+	new_human.dna.ready_dna(new_human)
 	Postmorph(new_human)
 	return new_human
 

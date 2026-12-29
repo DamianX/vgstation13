@@ -69,6 +69,7 @@
 		new_human.setGender(pick(MALE, FEMALE)) //The new human's gender will be random
 		new_human.randomise_appearance_for(new_human.gender)
 		new_human.generate_name()
+		new_human.dna.ready_dna(new_human)
 		new_human.languages |= S.languages
 		if(S.default_language)
 			new_human.default_language = S.default_language

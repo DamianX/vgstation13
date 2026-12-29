@@ -8,6 +8,7 @@
 #include "attack_logs.dm"
 #include "autolathe.dm"
 #include "base_turf.dm"
+#include "blood.dm"
 #include "borer.dm"
 #include "bug_report.dm"
 #include "chair_overlays.dm"

@@ -123,6 +123,7 @@
 	M.transferImplantsTo(O)
 	M.transferBorers(O)
 	O.dna = M.dna.Clone()
+	O.copy_dna_data_to_blood_reagent()
 	M.dna = null
 	O.real_name = chosen_dna.real_name
 	O.flavor_text = chosen_dna.flavor_text
