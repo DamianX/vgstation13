@@ -11,6 +11,7 @@
 #include "borer.dm"
 #include "bug_report.dm"
 #include "chair_overlays.dm"
+#include "challenger_reward.dm"
 #include "check_path_to.dm"
 #include "circuitboards.dm"
 #include "clown_curse_dissolve.dm"
