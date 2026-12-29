@@ -103,3 +103,47 @@
 	var/mob/dead/observer/ghost = allocate(/mob/dead/observer)
 	pod.attack_ghost(ghost)
 	TEST_ASSERT(!pod.thawing, "A ghost woke an ancient cryopod by clicking it.")
+
+// Choosing a fish takes a while. By then the net still has to reach the tank, and the fish has to be in it.
+/datum/unit_test/fish_net_reach/start()
+	var/obj/machinery/fishtank/tank/full/tank = allocate(/obj/machinery/fishtank/tank/full, get_test_turf(4, 4))
+	tank.add_fish("goldfish")
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human, get_test_turf(1, 4))
+	var/obj/item/weapon/fishtools/fish_net/net = allocate(/obj/item/weapon/fishtools/fish_net, user.loc)
+	user.put_in_hands(net)
+	tank.catch_fish(user, net, "goldfish")
+	TEST_ASSERT_EQUAL(tank.fish_list.len, 1, "A user who walked away from a fish tank caught a fish in it.")
+
+	user.forceMove(get_test_turf(3, 4))
+	user.drop_item(net, user.loc)
+	tank.catch_fish(user, net, "goldfish")
+	TEST_ASSERT_EQUAL(tank.fish_list.len, 1, "A user who dropped their fish net caught a fish.")
+
+	user.put_in_hands(net)
+	user.paralysis = 10
+	tank.catch_fish(user, net, "goldfish")
+	TEST_ASSERT_EQUAL(tank.fish_list.len, 1, "An unconscious user caught a fish.")
+
+	user.paralysis = 0
+	tank.catch_fish(user, net, "goldfish")
+	TEST_ASSERT_EQUAL(tank.fish_list.len, 0, "A user with a fish net beside a tank didn't catch a fish.")
+	var/obj/item/weapon/fish/goldfish/catch_of_the_day = locate() in user.loc
+	TEST_ASSERT_NOTNULL(catch_of_the_day, "A caught fish isn't at the user's feet.")
+
+	qdel(catch_of_the_day)
+	tank.catch_fish(user, net, "goldfish")
+	TEST_ASSERT(!(locate(/obj/item/weapon/fish) in user.loc), "A fish that was no longer in the tank was caught.")
+
+	// A net held with telekinesis has to be beside the tank, and leaves the fish there.
+	tank.add_fish("goldfish")
+	user.drop_item(net, get_test_turf(1, 1))
+	user.forceMove(get_test_turf(1, 4))
+	var/obj/item/tk_grab/grab = allocate(/obj/item/tk_grab, user.loc)
+	grab.host = user
+	grab.focus = net
+	user.put_in_hands(grab)
+	tank.catch_fish(user, net, "goldfish")
+	TEST_ASSERT_EQUAL(tank.fish_list.len, 1, "A fish net held with telekinesis far from the tank caught a fish.")
+	net.forceMove(get_test_turf(5, 4))
+	tank.catch_fish(user, net, "goldfish")
+	TEST_ASSERT(locate(/obj/item/weapon/fish/goldfish) in net.loc, "A fish caught with telekinesis isn't where the net is.")

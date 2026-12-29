@@ -423,18 +423,26 @@
 				egg = new egg_path(get_turf(user))
 	egg_list.len = 0
 
-/obj/machinery/fishtank/proc/harvest_fish(var/mob/user)
+/obj/machinery/fishtank/proc/harvest_fish(var/mob/user, var/obj/item/net)
 	if(fish_list.len)
 		var/caught_fish = input("Select a fish to catch.", "Fishing") as null|anything in fish_list
-		if(caught_fish)
-			remove_fish(caught_fish)
-			user.visible_message("[user.name] harvests \a [caught_fish] from \the [src].", "You scoop \a [caught_fish] out of \the [src].")
-			for(var/fish_path in subtypesof(/obj/item/weapon/fish/))
-				var/obj/item/weapon/fish = new fish_path
-				if(fish.name == caught_fish)
-					fish = new fish_path(get_turf(user))
+		catch_fish(user, net, caught_fish)
 	else
 		to_chat(user, "There are no fish in \the [src] to catch!")
+
+//Called once the user has picked a fish, by which time they, the net, the tank or the fish may be gone
+/obj/machinery/fishtank/proc/catch_fish(var/mob/user, var/obj/item/net, var/caught_fish)
+	if(QDELETED(src) || QDELETED(net) || user.incapacitated() || !(caught_fish in fish_list))
+		return
+	//The net has to reach the tank, either in the user's hand or held with telekinesis
+	if(!(user.is_holding_item(net) && Adjacent(user)) && tk_item_in_reach(src, user.get_active_hand()) != net)
+		return
+	remove_fish(caught_fish)
+	user.visible_message("[user.name] harvests \a [caught_fish] from \the [src].", "You scoop \a [caught_fish] out of \the [src].")
+	for(var/fish_path in subtypesof(/obj/item/weapon/fish/))
+		var/obj/item/weapon/fish = new fish_path
+		if(fish.name == caught_fish)
+			fish = new fish_path(get_turf(net))
 
 /obj/machinery/fishtank/proc/destroy(var/deconstruct = FALSE)
 	if(!deconstruct)
@@ -641,7 +649,7 @@
 		return handle_fish_scoop(O, user)
 	//Fish net
 	if(istype(O, /obj/item/weapon/fishtools/fish_net))
-		return harvest_fish(user)
+		return harvest_fish(user, O)
 	//Tank brush
 	if(istype(O, /obj/item/weapon/fishtools/fish_tank_brush))
 		return handle_brush(O, user)
