@@ -359,9 +359,7 @@ var/static/impaired_scale = list(40, 40, 40, 20, 16, 12, 9, 6, 3, 1)
 	else
 		var/_inverse_severity = 10 - min(10, _severity * 2)
 
-		var/_nearsightedness_scale = 1
-		if (_inverse_severity > 0)
-			_nearsightedness_scale = min(40, 3 * _inverse_severity)
+		var/_nearsightedness_scale = clamp(3 * _inverse_severity, get_fullscreen_scale(), 40)//never so small that you can see around it
 
 
 		var/obj/abstract/screen/fullscreen/screen = screens["impaired_crit_alt"]
@@ -379,9 +377,7 @@ var/static/impaired_scale = list(40, 40, 40, 20, 16, 12, 9, 6, 3, 1)
 
 
 	var/_inverse_severity = 10 - _severity
-	var/_nearsightedness_scale = 1
-	if (_inverse_severity > 0)
-		_nearsightedness_scale = min(40, 3 * _inverse_severity)
+	var/_nearsightedness_scale = clamp(3 * _inverse_severity, get_fullscreen_scale(), 40)//never so small that you can see around it
 
 
 	var/obj/abstract/screen/fullscreen/screen = screens["impaired_crit"]

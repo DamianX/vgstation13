@@ -758,6 +758,7 @@ NOTE:  You will only be polled about this role once per round. To change your ch
 
 	if(mob)
 		mob.UpdateUIScreenLoc()
+		mob.resize_fullscreens()
 
 /client/verb/SwapSides()
 	set name = "swapsides"
