@@ -204,3 +204,99 @@
 	return speech
 
 #undef TEST_SPEECH_MESSAGE
+
+// A transplanted brain brings its own languages, and the new body's are gone.
+/datum/unit_test/languages/brain_transplant
+	abstract_type = /datum/unit_test/languages/brain_transplant
+
+/datum/unit_test/languages/brain_transplant/proc/take_brain(mob/living/carbon/human/patient, mob/living/carbon/human/surgeon)
+	var/obj/item/organ/internal/brain/brain = patient.remove_internal_organ(surgeon, patient.internal_organs_by_name["brain"], patient.get_organ(LIMB_HEAD))
+	allocated += brain
+	return brain
+
+// Opens an MMI by hand, which makes a new brain out of the one inside.
+/datum/unit_test/languages/brain_transplant/proc/spill_mmi(obj/item/device/mmi/mmi, mob/living/carbon/human/surgeon)
+	mmi.locked = FALSE
+	mmi.attack_self(surgeon)
+	var/obj/item/organ/internal/brain/brain = locate() in surgeon.loc
+	allocated += brain
+	return brain
+
+/datum/unit_test/languages/brain_transplant/proc/check_languages(mob/living/carbon/human/body, list/expected, datum/language/expected_default)
+	for(var/datum/language/L in body.languages | expected)
+		if(L in expected)
+			TEST_ASSERT(body.can_speak_lang(L), "the [body.species.name] body cannot speak [L.name]")
+		else
+			TEST_FAIL("the [body.species.name] body speaks [L.name], which its brain never knew")
+	TEST_ASSERT_EQUAL(body.get_default_language(), expected_default, "The [body.species.name] body has the wrong default language.")
+
+/datum/unit_test/languages/brain_transplant/two_bodies_swap/start()
+	var/mob/living/carbon/human/surgeon = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/vox = allocate(/mob/living/carbon/human, null, "Vox")
+	var/mob/living/carbon/human/human = allocate(/mob/living/carbon/human, null, "Human")
+	human.add_language(LANGUAGE_GUTTER)
+	human.default_language = all_languages[LANGUAGE_GUTTER]
+	var/list/vox_languages = vox.languages.Copy()
+	var/list/human_languages = human.languages.Copy()
+
+	var/obj/item/organ/internal/brain/vox_brain = take_brain(vox, surgeon)
+	var/obj/item/organ/internal/brain/human_brain = take_brain(human, surgeon)
+	vox_brain.replaced(human)
+	human_brain.replaced(vox)
+	check_languages(human, vox_languages, all_languages[LANGUAGE_GALACTIC_COMMON])
+	check_languages(vox, human_languages, all_languages[LANGUAGE_GUTTER])
+
+// Vox raiders don't know Galactic Common, which a human body speaks by default.
+/datum/unit_test/languages/brain_transplant/without_common_through_mmi/start()
+	var/mob/living/carbon/human/surgeon = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/raider = allocate(/mob/living/carbon/human, null, "Vox")
+	var/mob/living/carbon/human/human = allocate(/mob/living/carbon/human, null, "Human")
+	raider.remove_language(LANGUAGE_GALACTIC_COMMON)
+	raider.default_language = all_languages[LANGUAGE_VOX]
+
+	take_brain(human, surgeon)
+	// What inserting a brain into an MMI does, once it found a client in the brain
+	var/obj/item/organ/internal/brain/brain = take_brain(raider, surgeon)
+	var/obj/item/device/mmi/mmi = allocate(/obj/item/device/mmi)
+	mmi.brainmob = brain.brainmob
+	brain.brainmob = null
+	mmi.brainmob.forceMove(mmi)
+	mmi.brainmob.container = mmi
+
+	brain = spill_mmi(mmi, surgeon)
+	brain.replaced(human)
+	check_languages(human, list(all_languages[LANGUAGE_VOX]), all_languages[LANGUAGE_VOX])
+
+// A cyborg made into another cyborg leaves a brain that knows no languages. The body it goes in keeps its own.
+/datum/unit_test/languages/brain_transplant/cyborg_languages_stay_behind/start()
+	var/mob/living/carbon/human/surgeon = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/human = allocate(/mob/living/carbon/human, null, "Human")
+	var/list/human_languages = human.languages.Copy()
+	var/mob/living/silicon/robot/first_robot = allocate(/mob/living/silicon/robot)
+	var/mob/living/silicon/robot/robot = first_robot.Robotize(skipnaming = TRUE)
+	allocated += robot
+
+	take_brain(human, surgeon)
+	var/obj/item/organ/internal/brain/brain = spill_mmi(robot.mmi, surgeon)
+	brain.replaced(human)
+	check_languages(human, human_languages, all_languages[LANGUAGE_GALACTIC_COMMON])
+
+// Borging takes the role away, and the language with it.
+/datum/unit_test/languages/brain_transplant/cult_language_lost_on_borging
+	var/role_type = /datum/role/cultist
+
+/datum/unit_test/languages/brain_transplant/cult_language_lost_on_borging/legacy
+	role_type = /datum/role/legacy_cultist
+
+/datum/unit_test/languages/brain_transplant/cult_language_lost_on_borging/start()
+	var/mob/living/carbon/human/cultist = allocate(/mob/living/carbon/human)
+	cultist.mind = new /datum/mind("languages_unit_test") // Not allocate()d: minds must never be deleted
+	cultist.mind.current = cultist
+	new role_type(cultist.mind)
+	cultist.add_language(LANGUAGE_CULT)
+
+	var/mob/living/silicon/robot/robot = cultist.Robotize(skipnaming = TRUE)
+	allocated += robot
+	TEST_ASSERT_EQUAL(length(robot.mind.antag_roles), 0, "Borging did not remove the cultist's role.")
+	TEST_ASSERT(!(all_languages[LANGUAGE_CULT] in robot.mmi.brainmob.languages), "a borged cultist's brain still knows Cult")
+	TEST_ASSERT(all_languages[LANGUAGE_GALACTIC_COMMON] in robot.mmi.brainmob.languages, "a borged cultist's brain forgot Galactic Common")

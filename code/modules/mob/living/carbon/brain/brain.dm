@@ -22,6 +22,24 @@
 			death(1)	//Brains can die again. AND THEY SHOULD AHA HA HA HA HA HA
 	..()
 
+/mob/living/carbon/proc/copy_languages_to_brain(mob/living/carbon/brain/brain)
+	brain.languages = player_languages()
+	// Not default_language: a brain without one is understood by everyone.
+	brain.init_language = default_language || init_language
+
+/// The body speaks what its new brain knows. A brain that knows no languages leaves the body's alone.
+/mob/living/carbon/brain/proc/give_languages_to(mob/living/target)
+	if(!languages.len)
+		return
+	target.languages = languages.Copy()
+	var/datum/language/spoken = default_language
+	if(!(spoken in languages))
+		spoken = init_language
+	if(!(spoken in languages))
+		spoken = languages[1]
+	target.default_language = spoken
+	target.init_language = spoken
+
 /mob/living/carbon/brain/update_canmove()
 	if(in_contents_of(/obj/mecha))
 		canmove = 1

@@ -217,6 +217,8 @@
 	brainmob.real_name = H.real_name
 	if(istype(H) && H.dna)
 		brainmob.dna = H.dna.Clone()
+	if(iscarbon(H)) // A cyborg's languages come from its hardware
+		H.copy_languages_to_brain(brainmob)
 	brainmob.container = src
 
 	if (isbrain(H))
