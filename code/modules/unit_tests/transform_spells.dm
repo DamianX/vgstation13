@@ -169,3 +169,47 @@
 	TEST_ASSERT(!(all_languages[LANGUAGE_MONKEY] in result.languages), "the monkey body's Monkey language followed the player back into a human body")
 	TEST_ASSERT(all_languages[LANGUAGE_GUTTER] in result.languages, "the player lost Gutter on the way back from being a monkey")
 
+/// A cyborg understands every common language, but only as a cyborg. Out of it, the player is left with what they knew before.
+/datum/unit_test/transform_spells/cyborg_languages_do_not_follow_back/start()
+	for(var/target in list("human", "monkey", "human through a MoMMI"))
+		var/mob/living/carbon/human/player = make_player()
+		player.add_language(LANGUAGE_GUTTER)
+		player.add_language(LANGUAGE_MARTIAN)
+		var/list/expected = player.languages.Copy()
+
+		var/mob/living/body = player.Robotize(skipnaming = TRUE)
+		allocated += body // Made by the transformation
+		TEST_ASSERT(all_languages[LANGUAGE_VOX] in body.languages, "the cyborg does not understand Vox-pidgin, so this test proves nothing")
+		if(target == "human through a MoMMI")
+			body = body.MoMMIfy(skipnaming = TRUE)
+			allocated += body
+		body = target == "monkey" ? body.monkeyize() : body.Humanize("Human")
+		allocated += body
+		if(target == "monkey")
+			expected += all_languages[LANGUAGE_MONKEY]
+
+		for(var/datum/language/L in body.languages | expected)
+			if(!(L in expected))
+				TEST_FAIL("[target]: the cyborg's [L.name] followed the player into the new body")
+			else if(!(L in body.languages))
+				TEST_FAIL("[target]: the player lost [L.name] by being a cyborg")
+
+/// Being borged takes the cult away, so becoming human again must not bring its language back.
+/datum/unit_test/transform_spells/cult_language_lost_on_borging
+	var/role_type = /datum/role/cultist
+
+/datum/unit_test/transform_spells/cult_language_lost_on_borging/legacy
+	role_type = /datum/role/legacy_cultist
+
+/datum/unit_test/transform_spells/cult_language_lost_on_borging/start()
+	var/mob/living/carbon/human/player = make_player()
+	new role_type(player.mind)
+	player.add_language(LANGUAGE_CULT)
+
+	var/mob/living/silicon/robot/robot = player.Robotize(skipnaming = TRUE)
+	allocated += robot // Made by the transformation
+	TEST_ASSERT_EQUAL(length(robot.mind.antag_roles), 0, "Borging did not remove the cultist's role.")
+
+	var/mob/living/carbon/human/result = robot.Humanize("Human")
+	allocated += result // Made by the transformation
+	TEST_ASSERT(!(all_languages[LANGUAGE_CULT] in result.languages), "the former cultist speaks Cult again after being a cyborg")

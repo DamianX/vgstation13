@@ -270,6 +270,7 @@
 			O.custom_name = created_name
 			O.updatename("Default")
 
+			O.remember_languages_of(M.brainmob)
 			M.brainmob.mind.transfer_to(O)
 
 			if(O.mind && O.mind.special_role)

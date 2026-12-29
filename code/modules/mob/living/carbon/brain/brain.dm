@@ -22,7 +22,7 @@
 			death(1)	//Brains can die again. AND THEY SHOULD AHA HA HA HA HA HA
 	..()
 
-/mob/living/carbon/proc/copy_languages_to_brain(mob/living/carbon/brain/brain)
+/mob/living/proc/copy_languages_to_brain(mob/living/carbon/brain/brain)
 	brain.languages = player_languages()
 	// Not default_language: a brain without one is understood by everyone.
 	brain.init_language = default_language || init_language

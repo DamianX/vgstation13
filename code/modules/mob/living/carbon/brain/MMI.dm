@@ -74,6 +74,7 @@
 		M.invisibility = 0
 		//M.custom_name = created_name
 
+		M.remember_languages_of(brainmob)
 		brainmob.mind.transfer_to(M)
 		var/obj/item/weapon/cell/ourcell = locate(/obj/item/weapon/cell) in contents
 		ourcell.forceMove(M)
@@ -217,7 +218,7 @@
 	brainmob.real_name = H.real_name
 	if(istype(H) && H.dna)
 		brainmob.dna = H.dna.Clone()
-	if(iscarbon(H)) // A cyborg's languages come from its hardware
+	if(iscarbon(H) || issilicon(H)) // An animal only speaks what its kind does
 		H.copy_languages_to_brain(brainmob)
 	brainmob.container = src
 

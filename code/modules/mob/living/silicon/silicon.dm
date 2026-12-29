@@ -17,6 +17,7 @@
 
 	var/obj/item/device/radio/borg/radio = null //AIs dont use this but this is at the silicon level to advoid copypasta in say()
 	var/list/speech_synthesizer_langs = list()	//which languages can be vocalized by the speech synthesizer
+	var/list/former_languages = list() // What the player knew in the body they had before this one
 	var/sensor_mode = 0 //Determines the current HUD.
 	#define SEC_HUD 1 //Security HUD mode
 	#define MED_HUD 2 //Medical HUD mode
@@ -300,7 +301,30 @@
 
 	if(!can_understand)
 		..(rem_language)
+		former_languages -= removed_language
 	speech_synthesizer_langs -= removed_language
+
+/// Silicons are built understanding Galactic Common and every unrestricted language.
+/mob/living/silicon/innate_languages()
+	. = list(all_languages[LANGUAGE_GALACTIC_COMMON])
+	for(var/language_name in all_languages)
+		var/datum/language/L = all_languages[language_name]
+		if(!(L.flags & RESTRICTED))
+			. += L
+
+/mob/living/silicon/player_languages()
+	return ..() | former_languages
+
+/// Call before the mind transfer, so that a role lost on becoming a silicon can take its language back.
+/mob/living/silicon/proc/remember_languages_of(mob/living/old_body)
+	if(iscarbon(old_body) || issilicon(old_body)) // An animal only speaks what its kind does
+		former_languages = old_body.player_languages()
+
+/mob/living/silicon/copy_languages_to_brain(mob/living/carbon/brain/brain)
+	..()
+	// The machine's default language may be one the player doesn't know.
+	if(!(brain.init_language in brain.languages))
+		brain.init_language = brain.languages.len ? brain.languages[1] : null
 
 /mob/living/silicon/check_languages()
 	set name = "Check Known Languages"

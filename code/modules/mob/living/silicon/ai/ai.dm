@@ -143,6 +143,7 @@ var/list/ai_list = list()
 			qdel(src)//Delete AI.
 			return
 		else
+			remember_languages_of(B.brainmob)
 			if(B.brainmob.mind)
 				B.brainmob.mind.transfer_to(src)
 

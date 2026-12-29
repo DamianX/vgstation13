@@ -300,3 +300,89 @@
 	TEST_ASSERT_EQUAL(length(robot.mind.antag_roles), 0, "Borging did not remove the cultist's role.")
 	TEST_ASSERT(!(all_languages[LANGUAGE_CULT] in robot.mmi.brainmob.languages), "a borged cultist's brain still knows Cult")
 	TEST_ASSERT(all_languages[LANGUAGE_GALACTIC_COMMON] in robot.mmi.brainmob.languages, "a borged cultist's brain forgot Galactic Common")
+
+/datum/unit_test/languages/brain_transplant/proc/make_vox_raider()
+	var/mob/living/carbon/human/raider = allocate(/mob/living/carbon/human, null, "Vox")
+	raider.remove_language(LANGUAGE_GALACTIC_COMMON)
+	raider.default_language = all_languages[LANGUAGE_VOX]
+	raider.mind = new /datum/mind("languages_unit_test") // Not allocate()d: minds must never be deleted
+	raider.mind.current = raider
+	return raider
+
+// A silicon built around an MMI remembers what the brain knew, for when it gets a body again.
+/datum/unit_test/languages/brain_transplant/hand_built_silicon
+	abstract_type = /datum/unit_test/languages/brain_transplant/hand_built_silicon
+
+/datum/unit_test/languages/brain_transplant/hand_built_silicon/proc/build(obj/item/device/mmi/mmi, mob/living/carbon/human/roboticist)
+	return
+
+/datum/unit_test/languages/brain_transplant/hand_built_silicon/start()
+	var/mob/living/carbon/human/roboticist = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/raider = make_vox_raider()
+	var/datum/mind/raider_mind = raider.mind
+	var/obj/item/device/mmi/mmi = allocate(/obj/item/device/mmi)
+	mmi.transfer_identity(raider)
+	raider_mind.transfer_to(mmi.brainmob)
+	var/mob/living/carbon/brain/brainmob = mmi.brainmob
+	brainmob.key = "languages_unit_test" // Building refuses a brain without a player
+	build(mmi, roboticist)
+	brainmob.key = null
+
+	var/mob/living/silicon/silicon = raider_mind.current
+	allocated += silicon // Made by the construction
+	TEST_ASSERT(issilicon(silicon), "the raider's brain was not made into a silicon, but is in [silicon]")
+	var/mob/living/carbon/human/body = silicon.Humanize("Human")
+	allocated += body // Made by the transformation
+	check_languages(body, list(all_languages[LANGUAGE_VOX], all_languages[LANGUAGE_HUMAN], all_languages[LANGUAGE_GALACTIC_COMMON]), all_languages[LANGUAGE_GALACTIC_COMMON])
+
+/datum/unit_test/languages/brain_transplant/hand_built_silicon/cyborg/build(obj/item/device/mmi/mmi, mob/living/carbon/human/roboticist)
+	var/obj/item/robot_parts/robot_suit/frame = allocate(/obj/item/robot_parts/robot_suit)
+	frame.l_arm = new(frame)
+	frame.r_arm = new(frame)
+	frame.l_leg = new(frame)
+	frame.r_leg = new(frame)
+	frame.head = new(frame)
+	frame.chest = new(frame)
+	frame.chest.cell = new(frame.chest)
+	roboticist.put_in_hands(mmi)
+	frame.attackby(mmi, roboticist)
+
+/datum/unit_test/languages/brain_transplant/hand_built_silicon/mommi/build(obj/item/device/mmi/mmi, mob/living/carbon/human/roboticist)
+	for(var/part in mmi.mommi_assembly_parts)
+		for(var/i in 1 to mmi.mommi_assembly_parts[part])
+			new part(mmi)
+	mmi.attackby(allocate(/obj/item/tool/screwdriver), roboticist)
+
+// What finishing an AI core with a brain in it does
+/datum/unit_test/languages/brain_transplant/hand_built_silicon/ai/build(obj/item/device/mmi/mmi, mob/living/carbon/human/roboticist)
+	var/mob/living/silicon/ai/ai = new(roboticist.loc, null, mmi)
+	ai_list -= ai // Deleting an AI leaves it in the list
+	sleep(2) // It writes to its mind's memory a moment after it is made
+
+// A cyborg made into another one gets a new MMI, whose brain knows what the player did and not what the machine does.
+/datum/unit_test/languages/brain_transplant/cyborg_made_into_mommi
+	var/result_type = /mob/living/silicon/robot/mommi
+
+/datum/unit_test/languages/brain_transplant/cyborg_made_into_mommi/proc/transform(mob/living/silicon/robot/robot)
+	return robot.MoMMIfy(skipnaming = TRUE)
+
+/datum/unit_test/languages/brain_transplant/cyborg_made_into_mommi/another_cyborg
+	result_type = /mob/living/silicon/robot
+
+/datum/unit_test/languages/brain_transplant/cyborg_made_into_mommi/another_cyborg/transform(mob/living/silicon/robot/robot)
+	return robot.Robotize(skipnaming = TRUE)
+
+/datum/unit_test/languages/brain_transplant/cyborg_made_into_mommi/start()
+	var/mob/living/carbon/human/surgeon = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/human = allocate(/mob/living/carbon/human, null, "Human")
+	var/mob/living/carbon/human/raider = make_vox_raider()
+	var/mob/living/silicon/robot/first_robot = raider.Robotize(skipnaming = TRUE)
+	allocated += first_robot // Made by the transformation
+	var/mob/living/silicon/robot/robot = transform(first_robot)
+	allocated += robot // Made by the transformation
+	TEST_ASSERT(istype(robot, result_type), "the cyborg was not made into another one")
+
+	take_brain(human, surgeon)
+	var/obj/item/organ/internal/brain/brain = spill_mmi(robot.mmi, surgeon)
+	brain.replaced(human)
+	check_languages(human, list(all_languages[LANGUAGE_VOX]), all_languages[LANGUAGE_VOX])
