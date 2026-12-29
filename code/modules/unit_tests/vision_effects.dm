@@ -61,3 +61,49 @@
 	usr = null
 	TEST_ASSERT(!pai.mesons, "The pAI could not turn its mesons off.")
 	TEST_ASSERT_EQUAL(pai.dark_plane.alpha, initial(pai.dark_plane.alpha), "Turning off pAI mesons left the dark lit.")
+
+//Nobody is connected to a test mob, so this stands in for its client's view.
+/mob/living/carbon/human/unit_test_zoomed
+	var/view_range = 7
+
+/mob/living/carbon/human/unit_test_zoomed/get_view_range()
+	return view_range
+
+/datum/unit_test/vision_effects/proc/count_covered_tiles(var/obj/abstract/screen/fullscreen/screen)
+	var/matrix/scale = matrix(screen.transform)
+	return round(scale.a * 15, 0.01)
+
+//Overlays drawn for a 15x15 view have to cover a bigger one too, whichever came first.
+/datum/unit_test/vision_effects/fullscreens_fit_the_view/start()
+	var/mob/living/carbon/human/unit_test_zoomed/zoomed = allocate(/mob/living/carbon/human/unit_test_zoomed)
+	var/obj/abstract/screen/fullscreen/brute = zoomed.overlay_fullscreen("brute", /obj/abstract/screen/fullscreen/brute, 4)
+	TEST_ASSERT_EQUAL(count_covered_tiles(brute), 15, "Wrong size in the default view.")
+
+	zoomed.view_range = 9
+	zoomed.resize_fullscreens()
+	TEST_ASSERT_EQUAL(count_covered_tiles(brute), 19, "The overlay didn't grow with the view.")
+	var/obj/abstract/screen/fullscreen/oxy = zoomed.overlay_fullscreen("oxy", /obj/abstract/screen/fullscreen/oxy, 4)
+	TEST_ASSERT_EQUAL(count_covered_tiles(oxy), 19, "An overlay added in a bigger view didn't cover it.")
+
+	zoomed.view_range = 7
+	zoomed.resize_fullscreens()
+	TEST_ASSERT_EQUAL(count_covered_tiles(brute), 15, "The overlay didn't shrink back.")
+	TEST_ASSERT_EQUAL(count_covered_tiles(oxy), 15, "The overlay added in a bigger view didn't shrink back.")
+
+//Blindness has to cover the whole view, and must not cover any of it for those who can see.
+/datum/unit_test/vision_effects/blindness_fits_the_view/start()
+	var/mob/living/carbon/human/unit_test_zoomed/zoomed = allocate(/mob/living/carbon/human/unit_test_zoomed)
+	zoomed.view_range = 9
+	var/obj/abstract/screen/fullscreen/blindness = zoomed.overlay_fullscreen("impaired_crit", /obj/abstract/screen/fullscreen/impaired_crit)
+	TEST_ASSERT_EQUAL(count_covered_tiles(blindness), 600, "The blindness overlay has to start out of view.")
+
+	zoomed.eye_blind = 100
+	for(var/range in list(7, 9, 11, 14))
+		zoomed.view_range = range
+		zoomed.enable_nearsightedness(zoomed.get_impaired_vision_range(), FALSE)
+		for(var/category in list("impaired_crit", "impaired_crit_alt"))
+			TEST_ASSERT_EQUAL(count_covered_tiles(zoomed.screens[category]), 1 + 2 * range, "[category] doesn't fit a view range of [range].")
+
+	zoomed.view_range = 7
+	zoomed.resize_fullscreens()
+	TEST_ASSERT_EQUAL(count_covered_tiles(blindness), 15, "Blindness didn't shrink back with the view.")

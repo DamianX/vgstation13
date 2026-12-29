@@ -14,15 +14,12 @@
 	screen.severity = severity
 	screens[category] = screen
 	screen.icon_state = "[initial(screen.icon_state)][severity]"
+	screen.fit_to_view(src)
 
 	if(client)
 		if(screen.anim_state)
 			flick("[screen.anim_state][severity]",screen)
 		client.screen += screen
-		if (screen.screen_loc == "CENTER-7,CENTER-7" && screen.view != client.view && screen.scaling)
-			var/scale = (1 + 2 * client.view) / 15
-			screen.view = client.view
-			screen.transform = matrix(scale, 0, 0, 0, scale, 0)
 		if(screen.clear_after_length)
 			spawn(screen.clear_after_length)
 				clear_fullscreen(category, animate = 0)
@@ -62,6 +59,18 @@
 	for(var/category in screens)
 		clear_fullscreen(category, animate, dead_mob)
 
+//The scale at which a 15x15 overlay covers this mob's whole view
+/mob/proc/get_fullscreen_scale()
+	return (1 + 2 * get_view_range()) / 15
+
+//Called when the size of our client's view changes
+/mob/proc/resize_fullscreens()
+	for(var/category in screens)
+		var/obj/abstract/screen/fullscreen/screen = screens[category]
+		screen?.fit_to_view(src)
+	if(perception_filters?.enabled_filters & P_FILTER_IMPAIRED_VISION)
+		login_perception_filters_update()
+
 /datum/hud/proc/reload_fullscreen()
 	if(mymob && mymob.client && mymob.stat != DEAD)
 		var/list/screens = mymob.screens
@@ -78,6 +87,8 @@
 				log_debug("screens\[[category]\] is a non-atom, WHY IS THIS IN SCREENS [mymob]")
 				continue
 			mymob.client.screen |= A
+			var/obj/abstract/screen/fullscreen/screen = A
+			screen.fit_to_view(mymob) //It may have been added while the mob had no client
 
 /obj/abstract/screen/fullscreen
 	icon = 'icons/mob/screen1_full.dmi'
@@ -96,6 +107,15 @@
 /obj/abstract/screen/fullscreen/Destroy()
 	severity = 0
 	..()
+
+//Overlays drawn for the default 15x15 view get stretched over the viewer's whole view
+/obj/abstract/screen/fullscreen/proc/fit_to_view(var/mob/viewer)
+	var/viewer_range = viewer.get_view_range()
+	if(!scaling || screen_loc != "CENTER-7,CENTER-7" || view == viewer_range)
+		return
+	view = viewer_range
+	var/scale = viewer.get_fullscreen_scale()
+	transform = matrix(scale, 0, 0, 0, scale, 0)
 
 /obj/abstract/screen/fullscreen/brute
 	icon_state = "brutedamageoverlay"
@@ -142,6 +162,7 @@
 /obj/abstract/screen/fullscreen/impaired_crit
 	icon_state = "blackimageoverlay"
 	globalscreen = 1//need this screen object to keep existing
+	scaling = 0//enable_nearsightedness() and disable_nearsightedness() handle its size
 
 /obj/abstract/screen/fullscreen/impaired_crit/New()
 	..()
