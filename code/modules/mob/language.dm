@@ -563,6 +563,6 @@
 	// Add it to cache, cutting old entries if the list is too long
 	scramble_cache[input] = .
 	if(scramble_cache.len > SCRAMBLE_CACHE_LEN)
-		scramble_cache.Cut(1, scramble_cache.len-SCRAMBLE_CACHE_LEN-1)
+		scramble_cache.Cut(1, scramble_cache.len-SCRAMBLE_CACHE_LEN+1)
 
 #undef SCRAMBLE_CACHE_LEN

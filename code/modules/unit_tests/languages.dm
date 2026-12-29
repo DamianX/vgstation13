@@ -203,4 +203,14 @@
 	speech.language = language
 	return speech
 
+// A listener hears the same sentence in person and over the radio one after the other,
+// so scrambling it twice in a row must give the same text, however much was said before.
+/datum/unit_test/languages/repeated_sentence_scrambles_the_same/start()
+	var/datum/language/unathi/language = allocate(/datum/language/unathi)
+	for (var/i in 1 to 50)
+		var/sentence = "This is sentence number [i]."
+		var/in_person = language.scramble(sentence)
+		var/over_radio = language.scramble(sentence)
+		TEST_ASSERT_EQUAL(over_radio, in_person, "Sentence [i] was scrambled differently the second time.")
+
 #undef TEST_SPEECH_MESSAGE
