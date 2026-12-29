@@ -78,11 +78,13 @@
 			if(FF.HandleNewMind(M))
 				var/datum/role/RR = FF.get_member_by_mind(M)
 				FF.HandleRecruitedRole(RR)
-				RR.OnPostSetup()
 				RR.Greet(GREET_LATEJOIN)
 				message_admins("[key_name(H)] has been recruited as leader of [FF.name] via create antagonist verb.")
 				recruit_count++
 				count--
+			// This sets up every member, so only do it before the other recruits join: HandleRecruitedMind() sets them up
+			FF.forgeObjectives()
+			FF.OnPostSetup()
 
 		while(count > 0 && candidates.len)
 			count--
@@ -96,13 +98,11 @@
 			if(FF.HandleRecruitedMind(M))
 				var/datum/role/RR = FF.get_member_by_mind(M)
 				FF.HandleRecruitedRole(RR)
-				RR.OnPostSetup()
 				RR.Greet(GREET_LATEJOIN)
+				RR.ForgeObjectives()
+				RR.AnnounceObjectives()
 				message_admins("[key_name(H)] has been recruited as recruit of [FF.name] via create antagonist verb.")
 				recruit_count++
-
-		FF.forgeObjectives()
-		FF.OnPostSetup()
 
 		return recruit_count
 
