@@ -156,6 +156,7 @@ var/list/body_archives = list()
 	if(isplasmaman(H))
 		H.fire_sprite = "Plasmaman"
 	H.dna = R.dna.Clone()
+	H.copy_dna_data_to_blood_reagent()
 	H.dna.flavor_text = R.dna.flavor_text
 	H.dna.species = R.dna.species
 	if(H.dna.species != "Human")

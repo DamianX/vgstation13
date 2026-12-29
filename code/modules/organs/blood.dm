@@ -475,7 +475,7 @@ var/const/BLOOD_VOLUME_SURVIVE = 122
 	if (istype(container,/obj/item/weapon/reagent_containers/food/drinks/cult))//drinking from this cup is always toxic to non cultists, and safe to cultists
 		if (!iscultist(src))
 			toxic = 2
-	else if (blood_incompatible(injected.data["blood_type"],our.data["blood_type"]) && !isvampire(src))
+	else if (blood_incompatible(injected.data["blood_type"],dna?.b_type) && !isvampire(src)) //our DNA and not our vessel, which may hold somebody else's blood too
 		toxic = 1
 
 	switch (toxic)

@@ -62,6 +62,7 @@
 	var/mob/living/carbon/human/previous = user
 	var/mob/living/carbon/human/H = new /mob/living/carbon/human(src, R.dna.species, delay_ready_dna = TRUE)
 	H.dna = R.dna.Clone()
+	H.copy_dna_data_to_blood_reagent()
 	H.dna.flavor_text = R.dna.flavor_text
 	H.dna.species = R.dna.species
 	if(H.dna.species != "Human")

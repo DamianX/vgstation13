@@ -75,6 +75,7 @@
 	newbody.ckey = player.ckey
 	var/oldspecies = newbody.dna.species
 	newbody.dna = owner.current.dna.Clone()
+	newbody.copy_dna_data_to_blood_reagent()
 	newbody.real_name = owner.current.real_name
 	newbody.name = owner.current.name
 	newbody.flavor_text = owner.current.flavor_text

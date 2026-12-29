@@ -71,6 +71,7 @@
 	if (M)
 		if (M.dna)
 			O.dna = M.dna
+			O.copy_dna_data_to_blood_reagent()
 			M.dna = null
 
 	for(var/datum/disease/D in M.viruses)

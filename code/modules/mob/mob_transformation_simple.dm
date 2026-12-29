@@ -43,6 +43,9 @@
 
 	if(src.dna)
 		M.dna = src.dna.Clone()
+		if(ishuman(M))
+			var/mob/living/carbon/human/H = M
+			H.copy_dna_data_to_blood_reagent()
 
 	if(mind)
 		mind.transfer_to(M)
