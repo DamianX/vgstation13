@@ -139,6 +139,7 @@
 			M.add_ion_law("[locked_law]")
 			var/turf/T = get_turf(src)
 			M.locked_to_v = T.get_virtual_z()
+		M.remember_languages_of(user)
 		M.key = user.key
 
 		PostMoMMIMaking(M)

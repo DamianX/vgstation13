@@ -84,9 +84,10 @@
 		faction.members -= src
 	update_faction_icons()
 
-/datum/role/cultist/PostMindTransfer(var/mob/living/new_character)
+/datum/role/cultist/PostMindTransfer(var/mob/living/new_character, var/mob/living/old_character)
 	. = ..()
 	if (issilicon(new_character))
+		old_character.remove_language(LANGUAGE_CULT) // Drop() only takes it from the new body
 		to_chat(new_character, "<span class='userdanger'>As the silicon directives override your free will, your connection to the cult is shattered. You are to follow your new master's commands and help them in their goal.</span>")
 		Drop()
 		return
