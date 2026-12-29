@@ -10,6 +10,7 @@
 #include "base_turf.dm"
 #include "borer.dm"
 #include "bug_report.dm"
+#include "cake_hat.dm"
 #include "chair_overlays.dm"
 #include "check_path_to.dm"
 #include "circuitboards.dm"
