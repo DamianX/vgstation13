@@ -139,7 +139,7 @@
 	if(!istype(M) || !istype(user))
 		return ..()
 
-	if(can_operate(M, user, src))
+	if(!loaded_food && can_operate(M, user, src))
 		if(do_surgery(M, user, src))
 			return
 
@@ -256,7 +256,7 @@
 	if(!istype(M) || !istype(user))
 		return ..()
 
-	if(can_operate(M, user, src))
+	if(!loaded_food && can_operate(M, user, src))
 		if(do_surgery(M, user, src))
 			return
 
@@ -329,7 +329,7 @@
 	if(!istype(M) || !istype(user))
 		return ..()
 
-	if(can_operate(M, user, src))
+	if(!loaded_food && can_operate(M, user, src))
 		if(do_surgery(M, user, src))
 			return
 
