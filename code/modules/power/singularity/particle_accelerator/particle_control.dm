@@ -133,6 +133,7 @@
 	for(var/obj/structure/particle_accelerator/part in connected_parts)
 		part.strength = strength
 		part.update_icon()
+	update_icon()
 
 /obj/machinery/particle_accelerator/control_box/proc/add_strength(var/s)
 	if(assembled)
@@ -140,9 +141,9 @@
 		if(strength > strength_upper_limit)
 			strength = strength_upper_limit
 		else
-			message_admins("PA Control Computer increased to [strength] by [key_name(usr, usr.client)](<A HREF='?_src_=holder;adminmoreinfo=\ref[usr]'>?</A>) in ([x],[y],[z] - <A HREF='?_src_=holder;adminplayerobservecoodjump=1;X=[x];Y=[y];Z=[z]'>JMP</a>)",0,1)
-			log_game("PA Control Computer increased to [strength] by [usr.ckey]([usr]) in ([x],[y],[z])")
-			investigation_log(I_SINGULO,"increased to <font color='red'>[strength]</font> by [usr.key]")
+			message_admins("PA Control Computer increased to [strength] by [usr ? "[key_name(usr, usr.client)](<A HREF='?_src_=holder;adminmoreinfo=\ref[usr]'>?</A>)" : "outside forces"] in ([x],[y],[z] - <A HREF='?_src_=holder;adminplayerobservecoodjump=1;X=[x];Y=[y];Z=[z]'>JMP</a>)",0,1)
+			log_game("PA Control Computer increased to [strength] by [usr ? "[usr.ckey]([usr])" : "outside forces"] in ([x],[y],[z])")
+			investigation_log(I_SINGULO,"increased to <font color='red'>[strength]</font> by [usr ? usr.key : "outside forces"]")
 		strength_change()
 
 /obj/machinery/particle_accelerator/control_box/proc/remove_strength(var/s)
@@ -151,7 +152,7 @@
 		if(strength < 0)
 			strength = 0
 		else
-			investigation_log(I_SINGULO,"decreased to <font color='green'>[strength]</font> by [usr.key]")
+			investigation_log(I_SINGULO,"decreased to <font color='green'>[strength]</font> by [usr ? usr.key : "outside forces"]")
 		strength_change()
 
 /obj/machinery/particle_accelerator/control_box/power_change()
@@ -237,8 +238,8 @@
 	src.active = !src.active
 	investigation_log(I_SINGULO,"turned [active?"<font color='red'>ON</font>":"<font color='green'>OFF</font>"] by [usr ? usr.key : "outside forces"]")
 	if (active)
-		message_admins("PA Control Computer turned ON by [key_name(usr, usr.client)](<A HREF='?_src_=holder;adminmoreinfo=\ref[usr]'>?</A>) in ([x],[y],[z] - <A HREF='?_src_=holder;adminplayerobservecoodjump=1;X=[x];Y=[y];Z=[z]'>JMP</a>)",0,1)
-		log_game("PA Control Computer turned ON by [usr.ckey]([usr]) in ([x],[y],[z])")
+		message_admins("PA Control Computer turned ON by [usr ? "[key_name(usr, usr.client)](<A HREF='?_src_=holder;adminmoreinfo=\ref[usr]'>?</A>)" : "outside forces"] in ([x],[y],[z] - <A HREF='?_src_=holder;adminplayerobservecoodjump=1;X=[x];Y=[y];Z=[z]'>JMP</a>)",0,1)
+		log_game("PA Control Computer turned ON by [usr ? "[usr.ckey]([usr])" : "outside forces"] in ([x],[y],[z])")
 	if(src.active)
 		src.use_power = MACHINE_POWER_USE_ACTIVE
 		for(var/obj/structure/particle_accelerator/part in connected_parts)
@@ -251,6 +252,7 @@
 			part.strength = null
 			part.powered = 0
 			part.update_icon()
+	update_icon()
 	return 1
 
 
