@@ -358,5 +358,6 @@ So, hopefully this is helpful if any more icons are to be added/changed/wonderin
 		src.construction_state = temp_state
 		if(src.construction_state >= 3)
 			use_power = MACHINE_POWER_USE_IDLE
+			update_state() // Finds the parts again, so that an assembly on the wires works with the panel closed
 		update_icon()
 		return 1
