@@ -77,7 +77,6 @@
 				has_damaged_robot_organ = 1
 			else
 				has_damaged_organic_organ = 1
-			break
 		if(istype(I,/datum/organ/internal/brain))
 			var/datum/organ/internal/brain/B = I
 			for(var/damage in B.specific_damages)
@@ -192,7 +191,6 @@
 				has_damaged_robot_organ = 1
 			else
 				has_damaged_organic_organ = 1
-			break
 		if(istype(I,/datum/organ/internal/brain))
 			var/datum/organ/internal/brain/B = I
 			for(var/damage in B.specific_damages)
