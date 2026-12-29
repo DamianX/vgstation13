@@ -33,6 +33,9 @@
 	processing_objects.Remove(src)
 	..()
 
+/obj/item/weapon/holder/allow_drop()
+	return 0
+
 /obj/item/weapon/holder/supermatter_act(atom/source)
 	if(stored_mob)
 		stored_mob.supermatter_act(source, SUPERMATTER_DUST)

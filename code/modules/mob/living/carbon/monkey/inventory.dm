@@ -123,7 +123,7 @@
 				client.screen -= W
 			W.unequipped(src, slot)
 			if(dropped)
-				W.forceMove(loc)
+				W.forceMove(drop_location())
 				W.dropped(src)
 			if(W)
 				W.reset_plane_and_layer()

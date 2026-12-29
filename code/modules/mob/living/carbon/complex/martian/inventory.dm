@@ -93,7 +93,7 @@
 		if (W)
 			if(client)
 				client.screen -= W
-			W.forceMove(loc)
+			W.forceMove(drop_location())
 			W.unequipped(src, slot)
 			if(dropped)
 				W.dropped(src)

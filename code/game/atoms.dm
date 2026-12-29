@@ -281,6 +281,7 @@ var/global/list/ghdel_profiling_roundstart = list()
 	return flags & INSERT_CONTAINER
 */
 
+/// If FALSE, items dropped by a mob inside this land on the turf below instead of staying in here. See /mob/proc/drop_location().
 /atom/proc/allow_drop()
 	return 1
 

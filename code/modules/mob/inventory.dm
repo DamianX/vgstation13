@@ -335,6 +335,12 @@
 	return 0
 
 
+/// Where an item src lets go of ends up: inside whatever src is in, or on the turf below if that has no place for loose items.
+/mob/proc/drop_location()
+	if(loc?.allow_drop())
+		return loc
+	return get_turf(src) || loc
+
 /mob/proc/drop_from_inventory(var/obj/item/W) //I'm fairly sure the entirety of this proc is redundant and can be replaced by just u_equip(W,1)
 	if(W)
 		if(client)
@@ -343,7 +349,7 @@
 		if(!W)
 			return 1 // self destroying objects (tk, grabs)
 		W.reset_plane_and_layer()
-		W.forceMove(loc)
+		W.forceMove(drop_location())
 
 		//W.dropped(src)
 		//update_icons() // Redundant as u_equip will handle updating the specific overlay
@@ -386,7 +392,7 @@
 		return 0
 
 	if(!Target)
-		Target = src.loc
+		Target = drop_location()
 
 	remove_from_mob(to_drop) //clean out any refs
 
@@ -454,7 +460,7 @@
 		if(client)
 			client.screen -= W
 		if(dropped)
-			W.forceMove(loc)
+			W.forceMove(drop_location())
 			W.dropped(src)
 		if(W)
 			W.reset_plane_and_layer()
