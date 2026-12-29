@@ -215,8 +215,7 @@
 								station.open_animation()
 
 						else if(direction in station.directions())
-							dir = direction
-							station.launch_pod()
+							station.launch_pod_towards(src, direction)
 					return
 
 			for(var/obj/structure/transit_tube/tube in loc)
