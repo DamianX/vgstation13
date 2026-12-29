@@ -315,7 +315,7 @@
 	qdel(src)
 
 /obj/item/weapon/carnivorous_pumpkin/attack(mob/living/carbon/M, mob/living/carbon/user)
-	if(ishuman(M) && M != user)
+	if(ishuman(M) && M != user && !M.isDead())
 		user.drop_item(src, force_drop = 1)
 		M.drop_item(M.get_active_hand(), force_drop = 1)
 		M.put_in_hands(src)
