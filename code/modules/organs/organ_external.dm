@@ -1688,6 +1688,11 @@ Note that amputating the affected organ does in fact remove the infection from t
 
 /datum/organ/external/head/attach(obj/item/I)
 	..()
+	if(istype(I, /obj/item/robot_parts/head)) //The hair was on the old head
+		owner.my_appearance.h_style = "Bald"
+		owner.my_appearance.f_style = "Shaved"
+		owner.update_hair()
+		return
 	var/obj/item/organ/external/head/head_item = I
 	if(!istype(head_item))
 		return
