@@ -133,6 +133,9 @@ For the other part of the code, check silicon say.dm. Particularly robot talk.*/
 	master.show_message( message, 1, blind_message, 2) //otherwise it's being picked up by the holopad itself
 
 /obj/machinery/hologram/holopad/proc/create_holo(mob/living/silicon/ai/A, turf/T = loc)
+	var/obj/machinery/hologram/holopad/old_pad = A.current
+	if(istype(old_pad)) // Still in range of another pad's hologram. An AI can only control one at a time.
+		old_pad.clear_holo()
 	ray = new(T)
 	holo = new(T)//Spawn a blank effect at the location.
 	// hologram.mouse_opacity = 0 Why would we not want to click on it

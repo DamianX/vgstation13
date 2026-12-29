@@ -1,6 +1,7 @@
 #if UNIT_TESTS_ENABLED
 // BEGIN_INCLUDE
 #include "_unit_test.dm"
+#include "ai_holopad.dm"
 #include "airlock_controllers.dm"
 #include "amount_limits.dm"
 #include "animal_caps.dm"
