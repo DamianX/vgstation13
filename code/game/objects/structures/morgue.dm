@@ -142,6 +142,9 @@
 /obj/structure/morgue/proc/close_up()
 	if(!connected)
 		return
+	if(!isturf(connected.loc)) //the tray is inside something, like a subspace tunneler. Don't empty that
+		visible_message("<span class='warning'>\The [src]'s tray is missing!</span>")
+		return
 	for(var/atom/movable/A as mob|obj in connected.loc)
 		if(istype(A, /mob/living/simple_animal/scp_173)) //I have no shame. Until someone rewrites this shitcode extroadinaire, I'll just snowflake over it
 			continue
@@ -326,6 +329,9 @@
 	if (cremating)
 		to_chat(usr, "<span class='warning'>It's locked.</span>")
 		return
+	if (connected && !isturf(connected.loc)) //see /obj/structure/morgue/proc/close_up()
+		visible_message("<span class='warning'>\The [src]'s tray is missing!</span>")
+		return
 	if ((src.connected) && (src.locked == 0))
 		for(var/atom/movable/A as mob|obj in src.connected.loc)
 			if (!( A.anchored ))
@@ -448,7 +454,7 @@
 	return src.attack_hand(user)
 
 /obj/structure/c_tray/attack_hand(mob/user as mob)
-	if (src.connected)
+	if (src.connected && isturf(loc))
 		for(var/atom/movable/A as mob|obj in src.loc)
 			if (!( A.anchored ))
 				A.forceMove(src.connected)
@@ -457,6 +463,13 @@
 		add_fingerprint(user)
 		//SN src = null
 		qdel(src)
+
+/obj/structure/c_tray/Destroy()
+	. = ..()
+	if(connected)
+		connected.connected = null
+		connected.update()
+		connected = null
 
 /obj/structure/c_tray/MouseDropTo(atom/movable/O as mob|obj, mob/user as mob)
 	if ((!( istype(O, /atom/movable) ) || O.anchored || !user.Adjacent(O) || !user.Adjacent(src) || user.contents.Find(O)))

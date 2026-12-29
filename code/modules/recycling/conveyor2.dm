@@ -240,6 +240,8 @@
 		return
 	if(!operating)
 		return
+	if(!isturf(loc)) //inside something, like a subspace tunneler. Don't move its contents
+		return
 	use_power(100)
 
 	affecting = loc.contents - src		// moved items will be all in loc

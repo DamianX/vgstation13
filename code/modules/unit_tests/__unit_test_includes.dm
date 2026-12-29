@@ -121,6 +121,7 @@
 #include "tgui_parity_C.dm"
 #include "timers.dm"
 #include "transform_spells.dm"
+#include "tunneled_machines.dm"
 #include "turretid.dm"
 #include "vault_mob_pausing.dm"
 #include "vector.dm"
