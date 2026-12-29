@@ -71,6 +71,7 @@
 #include "object_references.dm"
 #include "opendream_accounts.dm"
 #include "opendream_link_codes.dm"
+#include "organ_repair_surgery.dm"
 #include "organ_symptoms.dm"
 #include "outfit_datums.dm"
 #include "overmap.dm"
