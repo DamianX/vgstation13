@@ -30,6 +30,12 @@
 		return 1
 	return ..()
 
+// Whoever is buckled in can move it, but not out of what it's inside, such as a disposal pipe or a delivery chute.
+/obj/structure/bed/Move(NewLoc, Dir = 0, step_x = 0, step_y = 0, glide_size_override = 0)
+	if(!isturf(loc))
+		return 0
+	return ..()
+
 /obj/structure/bed/attack_paw(mob/user as mob)
 	return attack_hand(user)
 
