@@ -55,7 +55,7 @@
 	minimal_player_age = 7
 
 /datum/job/detective/post_init(var/mob/living/carbon/human/H)
-	genemutcheck(H, SOBERBLOCK)
+	genemutcheck(H, SOBERBLOCK, null, MUTCHK_FORCED)
 	if (H.mind.role_alt_title == "Gumshoe" || H.mind.role_alt_title == "Private Eye")
 		genemutcheck(H, NOIRBLOCK)
 

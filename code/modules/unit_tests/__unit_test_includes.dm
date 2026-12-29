@@ -49,6 +49,7 @@
 #include "hud_type.dm"
 #include "human.dm"
 #include "icons.dm"
+#include "job_genes.dm"
 #include "jukebox_playlist.dm"
 #include "jukebox_sources.dm"
 #include "languages.dm"

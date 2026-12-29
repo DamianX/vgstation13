@@ -13,7 +13,7 @@
 	additional_information = "You can juggle most bottles and empty glasses by picking them up while on GRAB intent, so long as you remain unusually sober."
 
 /datum/job/bartender/post_init(var/mob/living/carbon/human/H)
-	genemutcheck(H, SOBERBLOCK)
+	genemutcheck(H, SOBERBLOCK, null, MUTCHK_FORCED)
 
 /datum/job/chef
 	title = "Chef"
