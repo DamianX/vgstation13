@@ -36,6 +36,7 @@
 #include "fire.dm"
 #include "floor_surface.dm"
 #include "foam_dispenser.dm"
+#include "forge.dm"
 #include "goliath.dm"
 #include "hailing.dm"
 #include "held_item_flash.dm"
