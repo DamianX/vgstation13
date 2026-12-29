@@ -491,6 +491,7 @@ var/list/camera_messages = list()
 	P.set_machine(P)
 	P.current = src
 	P.reset_view(src)
+	P.refresh_wirejack_screen()
 	return TRUE
 
 /obj/machinery/camera/proc/tv_message(var/datum/speech/speech)

@@ -4,9 +4,17 @@
 // Records what the pAI would have told the player, since a unit test mob has no client to chat to.
 /mob/living/silicon/pai/wirejack_test
 	var/list/wirejack_messages = list()
+	var/list/wirejack_pages = list() // What each software window sent showed on its left side, on the Wirejack screen
 
 /mob/living/silicon/pai/wirejack_test/wirejack_message(var/mob/target, var/message)
 	wirejack_messages += list(list("target" = target, "message" = message))
+
+/mob/living/silicon/pai/wirejack_test/paiInterface()
+	wirejack_pages += temp || softwareDoor()
+	..()
+
+/mob/living/silicon/pai/wirejack_test/proc/last_page()
+	return length(wirejack_pages) ? wirejack_pages[length(wirejack_pages)] : null
 
 /obj/machinery/wirejack_dummy
 	name = "wirejack dummy"
@@ -231,7 +239,7 @@
 		pai.stop_wirejack()
 
 /datum/unit_test/pai_wirejack/distance_abort/start()
-	var/mob/living/silicon/pai/pai = make_pai(near_loc)
+	var/mob/living/silicon/pai/wirejack_test/pai = make_pai(near_loc)
 	var/obj/machinery/wirejack_dummy/D = make_dummy(near_loc, 10)
 	pai.temp = null
 	TEST_ASSERT_EQUAL(pai.start_wirejack(D, null), TRUE, "The pAI could not start a wirejack.")
@@ -241,13 +249,13 @@
 	TEST_ASSERT_EQUAL(pai.wirejack_tick(), FALSE, "A wirejack carried on after the card was moved out of range.")
 	TEST_ASSERT_EQUAL(pai.hacktarget, null, "A wirejack aborted by distance kept its target.")
 	TEST_ASSERT_EQUAL(pai.hackprogress, 0, "A wirejack aborted by distance kept its progress.")
-	TEST_ASSERT_EQUAL(pai.temp, "Process aborted.", "The pAI was not told its wirejack was aborted.")
+	TEST_ASSERT_EQUAL(pai.last_page(), "Process aborted.", "The pAI's window does not say that its wirejack was aborted.")
 	TEST_ASSERT_EQUAL(D.activations, 0, "A wirejack aborted by distance applied its effect.")
 	TEST_ASSERT_EQUAL(pai.wirejack_timer_id, null, "A wirejack aborted by distance kept its timer id.")
 	TEST_ASSERT_EQUAL(timeleft(timer), null, "A wirejack aborted by distance left its timer running.")
 
 /datum/unit_test/pai_wirejack/holder_range/start()
-	var/mob/living/silicon/pai/pai = make_pai(near_loc)
+	var/mob/living/silicon/pai/wirejack_test/pai = make_pai(near_loc)
 	var/mob/living/carbon/human/user = make_card_user(near_loc, pai)
 	var/obj/machinery/wirejack_dummy/D = make_dummy(next_loc, 20)
 
@@ -262,7 +270,7 @@
 	user.loc = walk_loc
 	TEST_ASSERT_EQUAL(pai.wirejack_tick(), FALSE, "A wirejack carried on after the holder walked out of range.")
 	TEST_ASSERT_EQUAL(pai.hacktarget, null, "A wirejack aborted by the holder walking off kept its target.")
-	TEST_ASSERT_EQUAL(pai.temp, "Process aborted.", "The pAI was not told its wirejack was aborted.")
+	TEST_ASSERT_EQUAL(pai.last_page(), "Process aborted.", "The pAI's window does not say that its wirejack was aborted.")
 	TEST_ASSERT_EQUAL(D.activations, 0, "A wirejack aborted by the holder walking off applied its effect.")
 
 /datum/unit_test/pai_wirejack/screen_gate/start()
@@ -419,7 +427,7 @@
 	TEST_ASSERT_EQUAL(pai.wirejack_tick(), FALSE, "A wirejack carried on after its target was deleted.")
 	TEST_ASSERT_EQUAL(pai.hacktarget, null, "A wirejack kept its deleted target.")
 	TEST_ASSERT_EQUAL(pai.hackprogress, 0, "A wirejack on a deleted target kept its progress.")
-	TEST_ASSERT_EQUAL(pai.temp, "Process aborted.", "The pAI was not told its wirejack was aborted.")
+	TEST_ASSERT_EQUAL(pai.last_page(), "Process aborted.", "The pAI's window does not say that its wirejack was aborted.")
 	TEST_ASSERT_EQUAL(pai.wirejack_timer_id, null, "A wirejack on a deleted target kept its timer id.")
 	TEST_ASSERT_EQUAL(timeleft(timer), null, "A wirejack on a deleted target left its timer running.")
 
@@ -470,7 +478,7 @@
 	host.forceMove(walk_loc)
 	TEST_ASSERT_EQUAL(pai.wirejack_tick(), FALSE, "A wirejack carried on after the host moved out of range.")
 	TEST_ASSERT_EQUAL(pai.hacktarget, null, "A wirejack aborted by the host moving off kept its target.")
-	TEST_ASSERT_EQUAL(pai.temp, "Process aborted.", "The pAI was not told its wirejack was aborted.")
+	TEST_ASSERT_EQUAL(pai.last_page(), "Process aborted.", "The pAI's window does not say that its wirejack was aborted.")
 	TEST_ASSERT_EQUAL(D.activations, 0, "A wirejack aborted by the host moving off applied its effect.")
 
 /datum/unit_test/pai_wirejack/camera/start()
@@ -590,3 +598,65 @@
 	pai.check_camera_view()
 	TEST_ASSERT_EQUAL(pai.current, null, "A destroyed camera still feeds the pAI.")
 	TEST_ASSERT_EQUAL(message_count(pai, pai, "feed goes dark"), 1, "The pAI was not told once that the destroyed camera's feed went dark.")
+
+/datum/unit_test/pai_wirejack/window_updates/start()
+	var/mob/living/silicon/pai/wirejack_test/pai = make_pai(near_loc)
+	var/obj/machinery/wirejack_dummy/D = make_dummy(near_loc, 40)
+	TEST_ASSERT_EQUAL(pai.start_wirejack(D, null), TRUE, "The pAI could not start a wirejack.")
+	TEST_ASSERT(findtext(pai.last_page(), "40% complete"), "The window does not show the first step.")
+	pai.wirejack_tick()
+	TEST_ASSERT(findtext(pai.last_page(), "80% complete"), "The window does not show the second step.")
+	pai.wirejack_tick()
+	TEST_ASSERT_EQUAL(D.activations, 1, "The wirejack did not finish.")
+	TEST_ASSERT(findtext(pai.last_page(), "None"), "The window still shows a target after the wirejack finished.")
+	TEST_ASSERT(!findtext(pai.last_page(), "Cancel"), "The window still offers to cancel a finished wirejack.")
+	TEST_ASSERT_EQUAL(length(pai.wirejack_pages), 3, "The window was not sent exactly once for each change.")
+
+/datum/unit_test/pai_wirejack/window_stays_closed/start()
+	var/mob/living/silicon/pai/wirejack_test/pai = make_pai(near_loc)
+	var/obj/machinery/wirejack_dummy/D = make_dummy(near_loc, 40)
+	TEST_ASSERT_EQUAL(pai.start_wirejack(D, null), TRUE, "The pAI could not start a wirejack.")
+
+	usr = pai
+	pai.Topic("close=1", list("close" = "1")) // What closing the window sends, see windowclosed()
+	usr = null
+	var/pages = length(pai.wirejack_pages)
+	pai.wirejack_tick()
+	pai.wirejack_tick()
+	TEST_ASSERT_EQUAL(D.activations, 1, "Closing the window stopped the wirejack.")
+	TEST_ASSERT_EQUAL(length(pai.wirejack_pages), pages, "The wirejack opened the window again after the pAI closed it.")
+
+	TEST_ASSERT_EQUAL(pai.start_wirejack(D, null), TRUE, "The pAI could not start another wirejack.")
+	TEST_ASSERT(findtext(pai.last_page(), "40% complete"), "Starting a new wirejack did not open the window.")
+
+	usr = pai
+	pai.Topic("close=1", list("close" = "1"))
+	usr = null
+	pai.card.forceMove(far_loc)
+	pai.wirejack_tick()
+	TEST_ASSERT_EQUAL(pai.hacktarget, null, "Moving the card away did not abort the wirejack.")
+	pai.card.forceMove(near_loc)
+	TEST_ASSERT_EQUAL(pai.start_wirejack(D, null), TRUE, "The pAI could not start a wirejack after an aborted one.")
+	TEST_ASSERT(findtext(pai.last_page(), "40% complete"), "A new wirejack opened the window on the last one's abort message.")
+
+/datum/unit_test/pai_wirejack/window_camera/start()
+	var/mob/living/silicon/pai/wirejack_test/pai = make_pai(near_loc)
+	var/obj/machinery/camera/camera = allocate(/obj/machinery/camera, near_loc)
+	camera.attack_pai(pai)
+	ticks_to_complete(pai)
+	TEST_ASSERT(findtext(pai.last_page(), "Disconnect from camera"), "The window does not offer to disconnect from the wirejacked camera.")
+
+	var/pages = length(pai.wirejack_pages)
+	usr = pai
+	pai.Topic("", list("software" = SOFT_WJ, "camera" = "1", "sub" = "0"))
+	usr = null
+	TEST_ASSERT(!findtext(pai.last_page(), "Disconnect from camera"), "The window still offers to disconnect after the pAI did.")
+	TEST_ASSERT_EQUAL(length(pai.wirejack_pages), pages + 1, "Disconnecting from the camera did not send the window exactly once.")
+
+	camera.attack_pai(pai)
+	ticks_to_complete(pai)
+	TEST_ASSERT(findtext(pai.last_page(), "Disconnect from camera"), "The window does not offer to disconnect from a camera wirejacked again.")
+
+	camera.status = 0
+	pai.check_camera_view()
+	TEST_ASSERT(!findtext(pai.last_page(), "Disconnect from camera"), "The window still offers to disconnect from a camera that went dark.")
