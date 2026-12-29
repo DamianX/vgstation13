@@ -222,6 +222,9 @@
 		return 0 //doesn't drift in space if it has power and drifting is disabled
 	return 1 //No anchored check - so that mechas can fly off into space
 
+/obj/mecha/allow_drop()
+	return 0
+
 /obj/mecha/is_airtight()
 	return !use_internal_tank
 ////////////////////////

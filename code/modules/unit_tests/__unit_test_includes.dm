@@ -24,6 +24,7 @@
 #include "dna_and_disabilities.dm"
 #include "docking.dm"
 #include "drift_channels.dm"
+#include "drop_location.dm"
 #include "dynamic_mode.dm"
 #include "edge_drift.dm"
 #include "effects_on_mobs.dm"

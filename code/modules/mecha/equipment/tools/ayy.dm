@@ -24,6 +24,9 @@
 	pr_mech_abductor.set_delay(equip_cooldown)
 	return
 
+/obj/item/mecha_parts/mecha_equipment/tool/ayy/abductor/allow_drop()
+	return 0
+
 /obj/item/mecha_parts/mecha_equipment/tool/ayy/abductor/Destroy()
 	abductor_abort() //the abduction timer dies with the abductor
 	go_out()
