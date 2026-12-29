@@ -1935,7 +1935,14 @@ Use this proc preferably at the end of an equipment loadout
 
 
 /mob/proc/teleport_to(var/atom/A)
-	forceMove(get_turf(A))
+	var/turf/T = get_turf(A)
+	if(!T)
+		to_chat(usr, "<span class='warning'>[A || "That"] is not located in the game world.</span>")
+		return
+	teleport_to_turf(T)
+
+/mob/proc/teleport_to_turf(var/turf/T)
+	forceMove(T)
 
 /mob/proc/nuke_act() //Called when caught in a nuclear blast
 	return

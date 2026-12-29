@@ -86,6 +86,9 @@
 		return
 
 	if (config.allow_admin_jump)
+		if(!locate(tx, ty, tz))
+			to_chat(src, "<span class='warning'>There is nothing at those coordinates.</span>")
+			return
 		if(src.mob)
 			src.mob.unlock_from()
 			var/mob/A = src.mob

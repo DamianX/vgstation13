@@ -422,22 +422,24 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 
 //This is the ghost's follow verb with an argument
 /mob/dead/observer/proc/manual_follow(var/atom/movable/target)
-	if(target)
-		var/turf/targetloc = get_turf(target)
-		if(targetloc && targetloc.holy && (!invisibility || islegacycultist(src)))
-			to_chat(usr, "<span class='warning'>You cannot follow a mob standing on holy grounds!</span>")
-			return
-		var/area/targetarea = get_area(target)
-		if(targetarea && targetarea.anti_ethereal && !isAdminGhost(usr))
-			to_chat(usr, "<span class='sinister'>You can sense a sinister force surrounding that mob, your spooky body itself refuses to follow it.</span>")
-			return
-		if(target != src)
-			if(locked_to)
-				if(locked_to == target) //Trying to follow same target, don't do anything
-					return
-				manual_stop_follow(locked_to) //So you can switch follow target on a whim
-			target.lock_atom(src, /datum/locking_category/observer)
-			to_chat(src, "<span class='sinister'>You are now haunting \the [target]</span>")
+	var/turf/targetloc = get_turf(target)
+	if(!targetloc) //Deleted, or turned into something else
+		to_chat(src, "<span class='warning'>[target ? "\The [target]" : "That mob"] is not located in the game world.</span>")
+		return
+	if(targetloc.holy && (!invisibility || islegacycultist(src)))
+		to_chat(usr, "<span class='warning'>You cannot follow a mob standing on holy grounds!</span>")
+		return
+	var/area/targetarea = get_area(target)
+	if(targetarea && targetarea.anti_ethereal && !isAdminGhost(usr))
+		to_chat(usr, "<span class='sinister'>You can sense a sinister force surrounding that mob, your spooky body itself refuses to follow it.</span>")
+		return
+	if(target != src)
+		if(locked_to)
+			if(locked_to == target) //Trying to follow same target, don't do anything
+				return
+			manual_stop_follow(locked_to) //So you can switch follow target on a whim
+		target.lock_atom(src, /datum/locking_category/observer)
+		to_chat(src, "<span class='sinister'>You are now haunting \the [target]</span>")
 
 /mob/dead/observer/proc/manual_stop_follow(var/atom/movable/target)
 	if(!target)
@@ -503,7 +505,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 
 		if(href_list["targetarena"])
 			var/datum/bomberman_arena/targetarena = locate(href_list["targetarena"])
-			if(targetarena)
+			if(targetarena?.center)
 				if(O.locked_to)
 					O.manual_stop_follow(O.locked_to)
 				O.forceMove(targetarena.center)
@@ -538,6 +540,25 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 			qdel(src)
 
 /datum/locking_category/observer
+
+/datum/locking_category/observer/New(var/atom/new_owner)
+	..()
+	owner.register_event(/event/destroyed, src, nameof(src::lose_target()))
+
+//Leaves the ghost where it is if its target goes to nullspace
+/datum/locking_category/observer/update_lock(var/atom/movable/AM)
+	if(get_turf(owner))
+		return ..()
+	if(!isturf(AM.loc))
+		AM.forceMove(get_turf(AM))
+	spawn() //Big mobs are in nullspace for a moment when their shuttle moves
+		if(owner && !get_turf(owner))
+			lose_target()
+
+/datum/locking_category/observer/proc/lose_target(datum/thing)
+	for(var/atom/movable/AM in locked)
+		to_chat(AM, "<span class='warning'>\The [owner] is gone. You are no longer haunting it.</span>")
+		owner.unlock_atom(AM)
 
 /mob/dead/observer/deafmute/say(var/message)	//A ghost without access to ghostchat. An IC ghost, if you will.
 	to_chat(src, "<span class='notice'>You have no lungs with which to speak.</span>")
