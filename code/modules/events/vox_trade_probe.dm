@@ -75,6 +75,10 @@
 		TP.totalsold++
 		var/pathtomake = TP.path
 		var/obj/O = new pathtomake(src)
+		for(var/mob/living/L in O.contents) //Vending machines only sell items, so animals go in a holder
+			var/holder_path = L.holder_type
+			if(holder_path)
+				new holder_path(O, L)
 		for(var/obj/item/I in O.contents)
 			I.price = round((rand(6,8)/10)*TP.baseprice) //Each item valued at 60-80% of crate cost
 			loadCustomItem(I)
