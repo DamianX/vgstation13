@@ -185,6 +185,10 @@
 		RemoveFromRole(antag)
 	qdel(src)
 
+/// Called instead of Drop() when a role with drops_on_borging loses its holder to borging.
+/datum/role/proc/drop_on_borging()
+	Drop()
+
 // Scaling, should fuck with min/max players.
 // Return 1 on success, 0 on failure.
 /datum/role/proc/calculateRoleNumbers()

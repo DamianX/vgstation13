@@ -109,6 +109,9 @@
 	update_faction_icons()
 	return ..()
 
+/datum/role/revolutionary/drop_on_borging()
+	Drop(TRUE)
+
 var/list/revsquad_guns = list(/obj/item/weapon/gun/projectile/automatic/uzi, ///obj/item/ammo_storage/magazine/uzi45
 									/obj/item/weapon/gun/projectile/pistol, ///obj/item/ammo_storage/magazine/mc9mm
 									/obj/item/weapon/gun/projectile/shotgun/doublebarrel/sawnoff, ///obj/item/ammo_storage/speedloader/shotgun

@@ -9,6 +9,7 @@
 #include "autolathe.dm"
 #include "base_turf.dm"
 #include "borer.dm"
+#include "borged_thralls.dm"
 #include "bug_report.dm"
 #include "chair_overlays.dm"
 #include "check_path_to.dm"
