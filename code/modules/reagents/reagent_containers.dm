@@ -158,7 +158,7 @@ var/list/LOGGED_SPLASH_REAGENTS = list(FUEL, THERMITE)
 		imbibe(user)
 		return 1
 
-	else if(ishuman(M) || iscorgi(M))
+	else if(ishuman(M) || ismonkey(M) || iscorgi(M))
 		if(!can_swallow(M, user))
 			return 1
 		user.visible_message("<span class='danger'>[user] attempts to feed [M] \the [src].</span>", "<span class='danger'>You attempt to feed [M] \the [src].</span>")

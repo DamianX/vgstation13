@@ -47,7 +47,7 @@
 	if (!target.splashable() ||  isshelf(target))
 		return
 
-	if(ishuman(target) || iscorgi(target)) //Splashing handled in attack now
+	if(ishuman(target) || ismonkey(target) || iscorgi(target)) //Splashing handled in attack now
 		return
 
 	var/transfer_result

@@ -33,6 +33,7 @@
 #include "examine.dm"
 #include "fairy_wings.dm"
 #include "fbp.dm"
+#include "feeding.dm"
 #include "fire.dm"
 #include "floor_surface.dm"
 #include "foam_dispenser.dm"
