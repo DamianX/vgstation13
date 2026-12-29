@@ -1075,6 +1075,26 @@
 /atom/proc/attack_icon()
 	return appearance
 
+/// The pixel_x and pixel_y that put a tile-sized image attached to this atom on the tiles the atom takes up, but always
+/// within its icon. An attached image is already moved by the atom's own pixel_x and pixel_y.
+/atom/proc/attack_animation_offset()
+	var/middle_x = WORLD_ICON_SIZE / 2
+	var/middle_y = WORLD_ICON_SIZE / 2
+	if(istype(src, /atom/movable))
+		var/atom/movable/AM = src
+		middle_x = AM.bound_x + AM.bound_width / 2
+		middle_y = AM.bound_y + AM.bound_height / 2
+	var/icon/our_size = icon(icon)
+	middle_x = clamp_to_icon(middle_x - pixel_x, our_size.Width())
+	middle_y = clamp_to_icon(middle_y - pixel_y, our_size.Height())
+	return list(middle_x - WORLD_ICON_SIZE / 2, middle_y - WORLD_ICON_SIZE / 2)
+
+/// Keeps a position at least half a tile from the edges of an icon this long, or in its middle if it's no longer than a tile.
+/proc/clamp_to_icon(position, length)
+	if(length <= WORLD_ICON_SIZE)
+		return (length || WORLD_ICON_SIZE) / 2
+	return clamp(position, WORLD_ICON_SIZE / 2, length - WORLD_ICON_SIZE / 2)
+
 /atom/movable/proc/do_attack_animation(atom/target, atom/tool, var/icon/I)
 	set waitfor = 0
 
@@ -1125,15 +1145,16 @@
 		item.appearance = I ? I : tool.attack_icon()
 		item.alpha = 128
 		item.loc = target
-		item.pixel_x = target.pixel_x - horizontal * 0.5 * WORLD_ICON_SIZE
-		item.pixel_y = target.pixel_y - vertical * 0.5 * WORLD_ICON_SIZE
+		var/list/end = target.attack_animation_offset()
+		item.pixel_x = end[1] - horizontal * 0.5 * WORLD_ICON_SIZE
+		item.pixel_y = end[2] - vertical * 0.5 * WORLD_ICON_SIZE
 		item.mouse_opacity = 0
 
 		var/viewers = item_animation_viewers.Copy()
 		for(var/client/C in viewers)
 			C.images += item
 
-		animate(item, pixel_x = target.pixel_x, pixel_y = target.pixel_y, time = 3)
+		animate(item, pixel_x = end[1], pixel_y = end[2], time = 3)
 		sleep(3)
 		for(var/client/C in viewers)
 			C.images -= item

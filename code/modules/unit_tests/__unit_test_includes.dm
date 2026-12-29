@@ -5,6 +5,7 @@
 #include "amount_limits.dm"
 #include "animal_caps.dm"
 #include "atmos_control_login.dm"
+#include "attack_animation.dm"
 #include "attack_logs.dm"
 #include "autolathe.dm"
 #include "base_turf.dm"
