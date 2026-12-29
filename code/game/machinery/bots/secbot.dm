@@ -283,17 +283,14 @@ Auto Patrol: []"},
 				M.Knockdown(10)
 			if (cuffing)
 				return
-			playsound(src, 'sound/weapons/handcuffs.ogg', 30, 1, -2)
-			visible_message("<span class='danger'>[src] is trying to put handcuffs on [M]!</span>")
-			if (!arrest_type)
+			var/detain = arrest_type || !M.has_organ_for_slot(slot_handcuffed)
+			if (!detain)
+				playsound(src, 'sound/weapons/handcuffs.ogg', 30, 1, -2)
+				visible_message("<span class='danger'>[src] is trying to put handcuffs on [M]!</span>")
 				cuffing = 1
 				var/cuff_time = emagged ? 2 SECONDS : 6 SECONDS
 				spawn(cuff_time)
-					if (Adjacent(M))
-						if (!istype(M))
-							return
-						if (M.handcuffed)
-							return
+					if (Adjacent(M) && istype(M) && !M.handcuffed && M.has_organ_for_slot(slot_handcuffed))
 						M.handcuffed = new /obj/item/weapon/handcuffs(M)
 						M.update_inv_handcuffed()	//update handcuff overlays
 						playsound(src, pick('sound/voice/bgod.ogg', 'sound/voice/biamthelaw.ogg', 'sound/voice/bsecureday.ogg', 'sound/voice/bradio.ogg', 'sound/voice/binsult.ogg', 'sound/voice/bcreep.ogg'), 50, 0)
@@ -303,7 +300,7 @@ Auto Patrol: []"},
 						cuffing = 0
 			if(declare_arrests)
 				var/area/location = get_area(src)
-				broadcast_security_hud_message("[name] is [arrest_type ? "detaining" : "arresting"] level [threatlevel] suspect <b>[M]</b> in <b>[location]</b>", src)
+				broadcast_security_hud_message("[name] is [detain ? "detaining" : "arresting"] level [threatlevel] suspect <b>[M]</b> in <b>[location]</b>", src)
 			visible_message("<span class='danger'>[M] has been stunned by [src]!</span>")
 
 			anchored = 1

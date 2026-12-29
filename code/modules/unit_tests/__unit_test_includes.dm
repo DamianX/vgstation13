@@ -38,6 +38,7 @@
 #include "foam_dispenser.dm"
 #include "goliath.dm"
 #include "hailing.dm"
+#include "handcuffing.dm"
 #include "held_item_flash.dm"
 #include "held_light.dm"
 #include "hexadecimal.dm"

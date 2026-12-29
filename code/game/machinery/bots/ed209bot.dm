@@ -267,7 +267,8 @@ Auto Patrol: []"},
 			if(!lasercolor)
 				playsound(src, pick('sound/voice/ed209_20sec.ogg', 'sound/voice/EDPlaceholder.ogg'), 50, 0)
 			visible_message("<b>[src]</b> points at [C.name]!")
-			process_path()
+			if (!Adjacent(C)) // Pathing onto their tile would drop them as our target before we arrest them
+				process_path()
 
 //If the security records say to arrest them, arrest them
 //Or if they have weapons and aren't security, arrest them.
@@ -374,9 +375,10 @@ Auto Patrol: []"},
 				M.Knockdown(10)
 			if (cuffing)
 				return
-			playsound(src, 'sound/weapons/handcuffs.ogg', 30, 1, -2)
-			visible_message("<span class='danger'>[src] is trying to put handcuffs on [M]!</span>")
-			if (!arrest_type)
+			var/detain = arrest_type || !M.has_organ_for_slot(slot_handcuffed)
+			if (!detain)
+				playsound(src, 'sound/weapons/handcuffs.ogg', 30, 1, -2)
+				visible_message("<span class='danger'>[src] is trying to put handcuffs on [M]!</span>")
 				cuffing = 1
 				var/cuff_time = emagged ? 2 SECONDS : 6 SECONDS
 				spawn(cuff_time)
@@ -384,13 +386,13 @@ Auto Patrol: []"},
 					if (Adjacent(M))
 						if (!istype(M))
 							return
-						if (M.handcuffed)
+						if (M.handcuffed || !M.has_organ_for_slot(slot_handcuffed))
 							return
 						M.handcuffed = new /obj/item/weapon/handcuffs(M)
 						M.update_inv_handcuffed()	//update handcuff overlays
 			if(declare_arrests)
 				var/area/location = get_area(src)
-				broadcast_security_hud_message("[name] is [arrest_type ? "detaining" : "arresting"] level [threatlevel] suspect <b>[M]</b> in <b>[location]</b>", src)
+				broadcast_security_hud_message("[name] is [detain ? "detaining" : "arresting"] level [threatlevel] suspect <b>[M]</b> in <b>[location]</b>", src)
 			visible_message("<span class='danger'>[M] has been stunned by [src]!</span>")
 
 			anchored = 1
