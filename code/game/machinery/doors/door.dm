@@ -314,6 +314,8 @@ var/list/all_doors = list()
 	return !gcDestroyed // It can be destroyed while it opens
 
 /obj/machinery/door/proc/autoclose()
+	while(timestopped) // Stay open until time resumes
+		sleep(1)
 	var/obj/machinery/door/airlock/A = src
 	if(!A.density && !A.operating && !A.locked && !A.welded && A.autoclose && !A.jammed)
 		close()
