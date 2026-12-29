@@ -74,6 +74,8 @@
 	flags = FPRINT
 	body_parts_covered = HEAD|EYES
 	light_power = 0.5
+	heat_production = 5000
+	source_temperature = TEMPERATURE_FLAME
 	flammable = FALSE
 	var/onfire = 0.0
 	var/status = 0
@@ -95,6 +97,17 @@
 			return
 
 	try_hotspot_expose(700, SMALL_FLAME, 0)
+
+/obj/item/clothing/head/cakehat/is_hot()
+	if(onfire)
+		return source_temperature
+	return 0
+
+/obj/item/clothing/head/cakehat/attackby(obj/item/W, mob/user)
+	. = ..()
+	if(onfire && istype(W, /obj/item/clothing/mask/cigarette))
+		var/obj/item/clothing/mask/cigarette/cig = W
+		cig.light("<span class='notice'>[user] lights \the [cig] using \the [src]'s flame.</span>")
 
 /obj/item/clothing/head/cakehat/attack_self(mob/user as mob)
 	if(status > 1)

@@ -1,0 +1,16 @@
+/datum/unit_test/cake_hat_lights_cigarettes/start()
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human)
+	var/obj/item/clothing/head/cakehat/hat = allocate(/obj/item/clothing/head/cakehat)
+	var/obj/item/clothing/mask/cigarette/hit_by_hat = allocate(/obj/item/clothing/mask/cigarette)
+	var/obj/item/clothing/mask/cigarette/used_on_hat = allocate(/obj/item/clothing/mask/cigarette)
+
+	hit_by_hat.attackby(hat, user)
+	hat.attackby(used_on_hat, user)
+	TEST_ASSERT(!hit_by_hat.lit, "An unlit cake hat lit a cigarette it was used on.")
+	TEST_ASSERT(!used_on_hat.lit, "An unlit cake hat lit a cigarette used on it.")
+
+	hat.attack_self(user)
+	hit_by_hat.attackby(hat, user)
+	hat.attackby(used_on_hat, user)
+	TEST_ASSERT(hit_by_hat.lit, "A lit cake hat didn't light a cigarette it was used on.")
+	TEST_ASSERT(used_on_hat.lit, "A lit cake hat didn't light a cigarette used on it.")
