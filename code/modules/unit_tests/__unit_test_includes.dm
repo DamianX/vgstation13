@@ -18,6 +18,7 @@
 #include "create_and_destroy.dm"
 #include "create_and_destroy_known.dm"
 #include "crew_monitor.dm"
+#include "cryo_cell.dm"
 #include "cyborg_sensor_mode.dm"
 #include "day_night.dm"
 #include "display_coords.dm"

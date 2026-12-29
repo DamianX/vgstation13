@@ -544,10 +544,13 @@ var/global/list/cryo_health_indicator = list(	"full" = image("icon" = 'icons/obj
 		playsound(src, 'sound/machines/pressurehiss.ogg', 40, 1)
 		modify_occupant_bodytemp() //Start to heat them up a little bit immediately
 		SStgui.update_uis(src)
+		var/atom/old_loc = loc
 		spawn(4 SECONDS)
 			if(!src || !src.ejecting)
 				return
 			ejecting = 0
+			if(loc && loc != old_loc) // A shuttle took us away from the exit
+				exit = get_output()
 			boot_contents(exit, TRUE, ejector)
 	return 1
 
