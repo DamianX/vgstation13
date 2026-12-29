@@ -385,7 +385,7 @@
 				counts_as_antag = TRUE
 				break
 		if(counts_as_antag)
-			. += " <span title='[english_list(M.mind.antag_roles)]'>(A)</span>"
+			. += " <span title='[html_encode(english_list(M.mind.antag_roles))]'>(A)</span>"
 
 	if(more_info && M)
 		. += "(<A HREF='?_src_=holder;adminplayeropts=\ref[M]'>PP</A>) (<A HREF='?_src_=holder;adminmoreinfo=\ref[M]'>?</A>)"
