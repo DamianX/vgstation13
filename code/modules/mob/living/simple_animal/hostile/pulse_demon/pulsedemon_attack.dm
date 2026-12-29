@@ -93,12 +93,15 @@
 				M.stuttering = 10
 			M.Stun(10)
 			M.Knockdown(10)
+			if(!M.has_organ_for_slot(slot_handcuffed))
+				to_chat(user, "<span class='danger'>\The [M] needs at least two wrists before you can cuff them together!</span>")
+				return
 			playsound(src, 'sound/weapons/handcuffs.ogg', 30, 1, -2)
 			visible_message("<span class='danger'>[src] is trying to put handcuffs on [M]!</span>")
 			if(do_after(user, M, 2 SECONDS))
 				if (!istype(M))
 					return
-				if (M.handcuffed)
+				if (M.handcuffed || !M.has_organ_for_slot(slot_handcuffed))
 					return
 				M.handcuffed = new /obj/item/weapon/handcuffs(M)
 				M.update_inv_handcuffed()	//update handcuff overlays
@@ -127,12 +130,15 @@
 				M.stuttering = 10
 			M.Stun(10)
 			M.Knockdown(10)
+			if(!M.has_organ_for_slot(slot_handcuffed))
+				to_chat(user, "<span class='danger'>\The [M] needs at least two wrists before you can cuff them together!</span>")
+				return
 			playsound(src, 'sound/weapons/handcuffs.ogg', 30, 1, -2)
 			visible_message("<span class='danger'>[src] is trying to put handcuffs on [M]!</span>")
 			if(do_after(user, M, 2 SECONDS))
 				if (!istype(M))
 					return
-				if (M.handcuffed)
+				if (M.handcuffed || !M.has_organ_for_slot(slot_handcuffed))
 					return
 				M.handcuffed = new /obj/item/weapon/handcuffs(M)
 				M.update_inv_handcuffed()	//update handcuff overlays

@@ -9,6 +9,11 @@
 	if(!istype(first) || !istype(second) || !istype(third))
 		return FALSE
 
+	for(var/mob/living/carbon/C in list(first, second))
+		if(!C.has_organ_for_slot(slot_handcuffed))
+			to_chat(third, "<span class='danger'>\The [C] needs at least two wrists before you can cuff them together!</span>")
+			return FALSE
+
 	playtoolsound(src, 30, TRUE, -2)
 
 	third.visible_message("<span class='danger'>\The [third] is trying to restrain \the [first] and \the [second] together with the \the [src]!</span>",
