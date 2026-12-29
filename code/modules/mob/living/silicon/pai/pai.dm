@@ -446,8 +446,8 @@
 /atom/proc/attack_pai(mob/user as mob)
 	return
 
-/mob/living/silicon/pai/teleport_to(var/atom/A)
-	card.forceMove(get_turf(A))
+/mob/living/silicon/pai/teleport_to_turf(var/turf/T)
+	card.forceMove(T)
 	if (holomap_device)
 		holomap_device.update_holomap()
 

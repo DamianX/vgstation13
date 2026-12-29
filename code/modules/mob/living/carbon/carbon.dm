@@ -501,10 +501,10 @@
 	var/walking_factor = (!slip_on_walking && glide_size <= GLIDE_SIZE_OF_A_WALKING_HUMAN)
 	return (on_foot()) && !locked_to && !lying && !unslippable && !walking_factor
 
-/mob/living/carbon/teleport_to(var/atom/A)
+/mob/living/carbon/teleport_to_turf(var/turf/T)
 	var/last_slip_value = src.unslippable
 	src.unslippable = 1
-	forceMove(get_turf(A))
+	forceMove(T)
 	src.unslippable = last_slip_value
 
 /mob/living/carbon/Slip(stun_amount, weaken_amount, slip_on_walking = 0, overlay_type, slip_on_magbooties = 0, obj/slipped_on, onwhat, otherscansee, message, self_message, drugged_message, self_drugged_message, blind_drugged_message, spanclass = "info")

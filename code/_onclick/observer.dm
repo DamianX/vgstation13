@@ -94,8 +94,9 @@
 /obj/machinery/teleport/hub/attack_ghost(mob/user as mob)
 	var/atom/l = loc
 	var/obj/machinery/computer/teleporter/com = locate(/obj/machinery/computer/teleporter, locate(l.x - 2, l.y, l.z))
-	if(com.locked)
-		user.forceMove(get_turf(com.locked))
+	var/turf/T = get_turf(com?.locked)
+	if(T)
+		user.forceMove(T)
 
 /obj/effect/portal/attack_ghost(mob/user as mob)
 	if(target)
