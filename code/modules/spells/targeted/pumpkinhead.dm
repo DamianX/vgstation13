@@ -10,12 +10,18 @@
 	spell_flags = NEEDSCLOTHES | WAIT_FOR_CLICK | IS_HARMFUL
 	range = 1
 	max_targets = 1
+	valid_targets = list(/mob/living)
 	invocation = "H'T POT'TO"
 	invocation_type = SP_INV_SHOUT
 	cooldown_min = 20 SECONDS //10 seconds reduction per rank
 
 	hud_state = "pumpkin"
 
+/spell/targeted/pumpkin_head/is_valid_target(atom/target, mob/user, options, bypass_range = 0)
+	if(!..())
+		return FALSE
+	var/mob/living/victim = target
+	return !victim.isDead()
 
 /spell/targeted/pumpkin_head/cast(var/list/targets, mob/user)
 	..()
