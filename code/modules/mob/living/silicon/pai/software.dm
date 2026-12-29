@@ -121,7 +121,8 @@
 			</body>
 			</html>"}
 	src << browse(HTML_SKELETON(dat), "window=pai;size=640x480;border=0;can_close=1;can_resize=1;can_minimize=1;titlebar=1")
-	onclose(usr, "pai")
+	onclose(src, "pai", src)
+	interface_open = TRUE
 	temp = null
 	return
 
@@ -130,6 +131,10 @@
 /mob/living/silicon/pai/Topic(href, href_list)
 	. = ..()
 	if(usr != src)	// The parent only returns for itself, so other mobs must not drive this menu either.
+		return
+	if(is_close_link(href_list))
+		interface_open = FALSE
+		unset_machine()
 		return
 	if(href_list["priv_msg"])	// Admin-PMs were triggering the interface popup. Hopefully this will stop it.
 		return
@@ -269,6 +274,7 @@
 				stop_wirejack("Process aborted.")
 			if(href_list["camera"])
 				stop_watching_camera()
+				return // It already updated the window
 		if(SOFT_CS)
 			if(href_list["chem"])
 				var/mob/M = get_valid_pai_carrier(TRUE)
@@ -798,6 +804,11 @@ Target Machine: "}
 /mob/living/silicon/pai/proc/wirejack_armed()
 	return (SOFT_WJ in software) && (screen == SOFT_WJ)
 
+// Call this after changing anything the Wirejack screen shows. It never opens a window the pAI has closed.
+/mob/living/silicon/pai/proc/refresh_wirejack_screen()
+	if(interface_open && screen == SOFT_WJ)
+		paiInterface()
+
 /mob/living/silicon/pai/proc/start_wirejack(var/atom/target, var/mob/starter)
 	if(gcDestroyed || !target)
 		return FALSE
@@ -808,11 +819,14 @@ Target Machine: "}
 		return FALSE
 	if(!wirejack_armed())
 		return FALSE
+	temp = null // An abort message the pAI never saw, because its window was closed
 	hacktarget = target
 	wirejack_starter = starter
 	hackprogress = 0
 	if(!wirejack_tick()) // The first step lands at t = 0, like the old loop, so a hack takes 4-9 seconds.
 		return FALSE
+	if(!interface_open) // The card's holder may have started this, so the pAI has to see it.
+		paiInterface()
 	wirejack_timer_id = addtimer(new /callback(src, nameof(src::wirejack_tick())), WIREJACK_TICK, TIMER_LOOP | TIMER_STOPPABLE)
 	return TRUE
 
@@ -822,6 +836,7 @@ Target Machine: "}
 		return FALSE
 	if(QDELETED(hacktarget))
 		stop_wirejack("Process aborted.")
+		refresh_wirejack_screen()
 		return FALSE
 	// get_turf() resolves card -> hand -> mob, or card -> host, so this measures from the turf the
 	// card is really on. A card in nullspace has no turf and aborts.
@@ -829,17 +844,19 @@ Target Machine: "}
 	var/turf/there = get_turf(hacktarget)
 	if(!here || !there || get_dist(here, there) > WIREJACK_RANGE)
 		stop_wirejack("Process aborted.")
+		refresh_wirejack_screen()
 		return FALSE
 	hackprogress = min(WIREJACK_COMPLETE, hackprogress + hacktarget.wirejack_step(src))
 	if(!wirejack_armed())
 		stop_wirejack()
 		return FALSE
-	paiInterface()
 	if(hackprogress < WIREJACK_COMPLETE)
+		refresh_wirejack_screen()
 		return TRUE
 	var/atom/target = hacktarget
 	var/mob/starter = wirejack_starter
 	stop_wirejack()
+	refresh_wirejack_screen()
 	playsound(loc, 'sound/machines/ding.ogg', 50, 1)
 	if(target.wirejack_act(src))
 		wirejack_message(starter, "<span class='notice'>Wirejack engaged on \the [target].</span>")

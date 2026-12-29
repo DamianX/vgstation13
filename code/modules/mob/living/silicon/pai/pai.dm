@@ -28,6 +28,7 @@
 	var/temp				// General error reporting text contained here will typically be shown once and cleared
 	var/screen				// Which screen our main window displays
 	var/subscreen			// Which specific function of the main screen is being displayed
+	var/interface_open = FALSE	// Whether the software interface window is open
 
 	var/obj/item/device/pda/ai/pai/pda = null
 
@@ -134,6 +135,8 @@
 
 /mob/living/silicon/pai/Login()
 	..()
+	src << browse(null, "window=pai") // Still open if the same client left and came back, and it may have been closed in between
+	interface_open = FALSE
 	usr << browse_rsc('html/paigrid.png')			// Go ahead and cache the interface resources as early as possible
 
 // The card's Destroy kills us, and so does death(), so a running hack has to let go of its timer here.
@@ -335,6 +338,8 @@
 	current = null
 	reset_view(get_mecha())
 	unset_machine()
+	if(was_watching)
+		refresh_wirejack_screen()
 	if(msg)
 		wirejack_message(src, "<span class='warning'>[msg]</span>")
 	return was_watching
