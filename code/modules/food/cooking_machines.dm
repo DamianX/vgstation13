@@ -368,6 +368,18 @@ var/global/ingredientLimit = 10
 	cookSound = 'sound/machines/juicer.ogg'
 	machine_flags = WRENCHMOVE | FIXED2WORK | SCREWTOGGLE | CROWDESTROY
 
+/obj/machinery/cooking/candy/New()
+	. = ..()
+	component_parts = newlist(
+		/obj/item/weapon/circuitboard/cooking/candy,
+		/obj/item/weapon/stock_parts/manipulator,
+		/obj/item/weapon/stock_parts/manipulator,
+		/obj/item/weapon/stock_parts/manipulator,
+		/obj/item/weapon/stock_parts/console_screen
+	)
+
+	RefreshParts()
+
 /obj/machinery/cooking/candy/RefreshParts()
 	var/T = 0
 	for(var/obj/item/weapon/stock_parts/manipulator/M in component_parts)
@@ -421,6 +433,18 @@ var/global/ingredientLimit = 10
 	icon_state_on = "cereal_on"
 	foodChoices = null
 	machine_flags = WRENCHMOVE | FIXED2WORK | SCREWTOGGLE | CROWDESTROY
+
+/obj/machinery/cooking/cerealmaker/New()
+	. = ..()
+	component_parts = newlist(
+		/obj/item/weapon/circuitboard/cooking/cerealmaker,
+		/obj/item/weapon/stock_parts/manipulator,
+		/obj/item/weapon/stock_parts/manipulator,
+		/obj/item/weapon/stock_parts/manipulator,
+		/obj/item/weapon/stock_parts/console_screen
+	)
+
+	RefreshParts()
 
 /obj/machinery/cooking/cerealmaker/RefreshParts()
 	var/T = 0
@@ -914,6 +938,18 @@ var/global/ingredientLimit = 10
 	cookSound = 'sound/machines/juicer.ogg'
 	machine_flags = WRENCHMOVE | FIXED2WORK | SCREWTOGGLE | CROWDESTROY
 	var/mode = "Candy"
+
+/obj/machinery/cooking/foodpress/New()
+	. = ..()
+	component_parts = newlist(
+		/obj/item/weapon/circuitboard/cooking/foodpress,
+		/obj/item/weapon/stock_parts/manipulator,
+		/obj/item/weapon/stock_parts/manipulator,
+		/obj/item/weapon/stock_parts/manipulator,
+		/obj/item/weapon/stock_parts/console_screen
+	)
+
+	RefreshParts()
 
 /obj/machinery/cooking/foodpress/validateIngredient(var/obj/item/I)
 	. = ..()

@@ -818,6 +818,10 @@ var/global/list/pillIcon2Name = list("oblong purple-pink", "oblong green-white",
 	moody_state = "overlay_condimaster"
 	max_bottle_size = 50
 
+/obj/machinery/chem_master/condimaster/New()
+	. = ..()
+	component_parts += new /obj/item/weapon/stock_parts/scanning_module //its board needs one more than the ChemMaster's
+
 /obj/machinery/chem_master/electrolytic
 	name = "\improper Electrolytic ChemMaster"
 	desc = "The ultimate industrial chemical cooker, its chemical reservoir is made from non-reactive stasis technology and it can electrolyze individual chemicals within. These were banned after the Junkie Wars of 2420, but you can still find them in shady places."

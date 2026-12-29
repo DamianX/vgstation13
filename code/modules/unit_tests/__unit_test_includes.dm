@@ -54,6 +54,7 @@
 #include "languages.dm"
 #include "level_manager.dm"
 #include "link_checks.dm"
+#include "machine_parts.dm"
 #include "map_element_areas.dm"
 #include "map_loader_text.dm"
 #include "maploader_pipe_directions.dm"
