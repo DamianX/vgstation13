@@ -206,11 +206,7 @@
 		var/datum/role/R = mind.antag_roles[role_id]
 		if(!R || !R.drops_on_borging)
 			continue
-		if(istype(R, /datum/role/revolutionary))
-			var/datum/role/revolutionary/rev = R
-			rev.Drop(TRUE)
-		else
-			R.Drop()
+		R.drop_on_borging()
 
 /mob/proc/Robotize(var/delete_items = FALSE, var/skipnaming=FALSE, var/malfAI=null)
 	if(!Premorph(delete_items))

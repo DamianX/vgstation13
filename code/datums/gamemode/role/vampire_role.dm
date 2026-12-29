@@ -560,6 +560,7 @@
 	id = THRALL
 	name = "thrall"
 	special_role = "thrall"
+	drops_on_borging = TRUE
 	logo_state = "thrall-logo"
 
 	var/datum/role/vampire/master
@@ -601,6 +602,10 @@
 		to_chat(M, "<span class='big warning'>You are no longer a slave to [master.antag.current]'s whims, having <b>escaped your thralldom.<b></span>")
 	update_faction_icons()
 	return ..()
+
+/datum/role/thrall/drop_on_borging()
+	to_chat(antag.current, "<span class='big warning'>The frame's firmware detects and deletes the vampire's influence on your mind! You are no longer a slave to your master's whims, having <b>escaped your thralldom.</b></span>")
+	Drop()
 
 /datum/role/thrall/handle_reagent(var/reagent_id)
 	switch (reagent_id)
