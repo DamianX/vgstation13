@@ -31221,7 +31221,7 @@
 	pixel_x = -3;
 	pixel_y = -3
 	},
-/obj/structure/closet/walllocker/defiblocker/north,
+/obj/structure/closet/walllocker/defiblocker/south,
 /obj/structure/table,
 /turf/simulated/floor{
 	dir = 6;
@@ -96311,7 +96311,7 @@
 	},
 /area/research_outpost/hallway)
 "dYl" = (
-/obj/structure/closet/walllocker/emerglocker/north,
+/obj/structure/closet/walllocker/emerglocker/south,
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
@@ -98577,7 +98577,7 @@
 /obj/structure/table,
 /obj/item/weapon/storage/firstaid/regular,
 /obj/item/weapon/storage/firstaid/toxin,
-/obj/structure/closet/walllocker/defiblocker/north,
+/obj/structure/closet/walllocker/defiblocker/south,
 /turf/simulated/floor{
 	icon_state = "white"
 	},
@@ -102545,7 +102545,7 @@
 /turf/simulated/floor,
 /area/research_outpost/iso3)
 "ejC" = (
-/obj/structure/closet/walllocker/emerglocker/west,
+/obj/structure/closet/walllocker/emerglocker/east,
 /obj/structure/cable{
 	d1 = 1;
 	d2 = 2;
