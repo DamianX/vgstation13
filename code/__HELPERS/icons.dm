@@ -188,19 +188,14 @@
 			stack_trace("Icon Lookup for state: [state] in file [file] failed.")
 		return FALSE
 
-//returns the number of direction a given icon_state has, or 0 if it's not 1, 4 or 8 (such as in the case of an animated state)
-//should be accurate most of the time, but no guarrantees
+//returns the number of directions a given icon_state has (1, 4 or 8)
 /proc/get_icon_dir_count(icon, icon_state)
-	var/iconKey = "misc"
-	iconCache[iconKey] << icon(icon,icon_state)
-	var/haystack = "[iconCache.ExportText(iconKey)]"
-	if (findtextEx(haystack, "iVBORw0KGgoAAAANSUhEUgAAACAAAAAg"))//yeah I found those patterns by reading strings of icons converted to base64
+	//asking for a direction that the state doesn't have gives an icon without any states
+	if (!length(icon_states(icon(icon, icon_state, NORTH))))
 		return 1
-	if (findtextEx(haystack, "iVBORw0KGgoAAAANSUhEUgAAACAAAABA"))
+	if (!length(icon_states(icon(icon, icon_state, NORTHEAST))))
 		return 4
-	if (findtextEx(haystack, "iVBORw0KGgoAAAANSUhEUgAAACAAAABg"))
-		return 8
-	return 0 //unknown pattern, most likely something animated, oh well. be sure to account for that in your proc call.
+	return 8
 
 //clamps the HSV brightness of an RGB color to [lower, upper]
 /proc/ColorVClamp(var/rgb, var/lower = 0, var/upper = 255)
