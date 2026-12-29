@@ -173,9 +173,10 @@
 /obj/machinery/particle_accelerator/control_box/process()
 	if(src.active)
 		//a part is missing!
-		if( length(connected_parts) < 6 )
+		if( length(connected_parts) < 6 || !parts_in_place() )
 			investigation_log(I_SINGULO,"lost a connected part; It <font color='red'>powered down</font>.")
 			src.toggle_power()
+			part_scan()
 			return
 		//emit some particles
 		for(var/obj/structure/particle_accelerator/particle_emitter/center/PE in connected_parts)
@@ -189,36 +190,40 @@
 		src.dir = F.dir
 	connected_parts = list()
 	var/tally = 0
-	var/ldir = turn(dir,-90)
-	var/rdir = turn(dir,90)
-	var/odir = turn(dir,180)
-	var/turf/T = src.loc
-	T = get_step(T,rdir)
-	if(check_part(T,/obj/structure/particle_accelerator/fuel_chamber))
-		tally++
-	T = get_step(T,odir)
-	if(check_part(T,/obj/structure/particle_accelerator/end_cap))
-		tally++
-	T = get_step(T,dir)
-	T = get_step(T,dir)
-	if(check_part(T,/obj/structure/particle_accelerator/power_box))
-		tally++
-	T = get_step(T,dir)
-	if(check_part(T,/obj/structure/particle_accelerator/particle_emitter/center))
-		tally++
-	T = get_step(T,ldir)
-	if(check_part(T,/obj/structure/particle_accelerator/particle_emitter/left))
-		tally++
-	T = get_step(T,rdir)
-	T = get_step(T,rdir)
-	if(check_part(T,/obj/structure/particle_accelerator/particle_emitter/right))
-		tally++
+	var/list/part_turfs = get_part_turfs()
+	for(var/part_type in part_turfs)
+		if(check_part(part_turfs[part_type], part_type))
+			tally++
 	if(tally >= 6)
 		assembled = 1
 		return 1
 	else
 		assembled = 0
 		return 0
+
+
+// Where each part has to be, by type
+/obj/machinery/particle_accelerator/control_box/proc/get_part_turfs()
+	var/turf/chamber_turf = get_step(src.loc, turn(dir, 90))
+	var/turf/power_turf = get_step(chamber_turf, dir)
+	var/turf/emitter_turf = get_step(power_turf, dir)
+	return list(
+		/obj/structure/particle_accelerator/fuel_chamber = chamber_turf,
+		/obj/structure/particle_accelerator/end_cap = get_step(chamber_turf, turn(dir, 180)),
+		/obj/structure/particle_accelerator/power_box = power_turf,
+		/obj/structure/particle_accelerator/particle_emitter/center = emitter_turf,
+		/obj/structure/particle_accelerator/particle_emitter/left = get_step(emitter_turf, turn(dir, -90)),
+		/obj/structure/particle_accelerator/particle_emitter/right = get_step(emitter_turf, turn(dir, 90))
+	)
+
+
+// Whether the connected parts are still where they have to be. Carts, teleporters and the like move them without calling Move().
+/obj/machinery/particle_accelerator/control_box/proc/parts_in_place()
+	var/list/part_turfs = get_part_turfs()
+	for(var/obj/structure/particle_accelerator/part in connected_parts)
+		if(part.loc != part_turfs[part.type])
+			return FALSE
+	return TRUE
 
 
 /obj/machinery/particle_accelerator/control_box/proc/check_part(var/turf/T, var/type)
