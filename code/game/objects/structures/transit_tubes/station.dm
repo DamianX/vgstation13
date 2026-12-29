@@ -150,6 +150,14 @@
 			return 1
 	return 0
 
+// Launches the pod the way its passenger chose, unless the line ends there.
+/obj/structure/transit_tube/station/proc/launch_pod_towards(obj/structure/transit_tube_pod/pod, direction)
+	for(var/obj/structure/transit_tube/tube in get_step(src, direction))
+		if(tube.has_entrance(direction))
+			pod.dir = turn(direction, (reverse_launch ? 180 : 0)) // launch_pod() turns it around again at a reversing station
+			return launch_pod()
+	return 0
+
 /obj/structure/transit_tube/station/process()
 	if(!pod_moving)
 		launch_pod()
