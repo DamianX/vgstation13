@@ -492,6 +492,10 @@ var/global/objects_thrown_when_explode = FALSE
 /obj/item/proc/moved(mob/user as mob, old_loc as turf)
 	return
 
+/// Whether glue or the like keeps this item in the holder's hand unless the drop is forced.
+/obj/item/proc/is_stuck_to_hand(mob/holder)
+	return cant_drop > 0
+
 /obj/item/proc/dropped(mob/user as mob)
 	reset_plane_and_layer()
 	if(wielded)

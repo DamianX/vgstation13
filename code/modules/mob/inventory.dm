@@ -380,7 +380,7 @@
 	if(!istype(to_drop)) //still nothing to drop?
 		return 0 //bail
 
-	if((to_drop.cant_drop > 0) && !force_drop)
+	if(!force_drop && to_drop.is_stuck_to_hand(src))
 		if(failmsg)
 			to_chat(src, failmsg)
 		return 0
