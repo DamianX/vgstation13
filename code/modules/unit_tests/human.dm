@@ -169,6 +169,24 @@
 	test_human.clean_act(CLEANLINESS_WATER, list(LIMB_CHEST))
 	TEST_ASSERT_EQUAL(test_sleeves.canremove, FALSE, "Splashing the chest unglued a suit that only covers the arms.")
 
+/// regenerate_icons() is what a defibrillator calls to redraw a revived body.
+/datum/unit_test/human/robot_head_has_no_hair/start()
+	var/mob/living/carbon/human/test_human = allocate(/mob/living/carbon/human)
+	test_human.my_appearance.h_style = "Afro"
+	test_human.my_appearance.f_style = "Full Beard"
+
+	var/datum/organ/external/head/head = test_human.get_organ(LIMB_HEAD)
+	qdel(head.droplimb(TRUE, TRUE, TRUE, FALSE))
+	head.attach(allocate(/obj/item/robot_parts/head))
+	test_human.regenerate_icons()
+
+	TEST_ASSERT(head.is_robotic(), "The new head is not robotic.")
+	var/list/drawn_hair = list()
+	for(var/mutable_appearance/hair_overlay as anything in test_human.overlays_standing[HAIR_LAYER])
+		if(hair_overlay.icon_state != "bald_s") // The blank sprite of the "Bald" and "Shaved" styles
+			drawn_hair += hair_overlay.icon_state
+	TEST_ASSERT_EQUAL(drawn_hair.Join(", "), "", "The hair of the old head is drawn on the robotic one.")
+
 /datum/unit_test/human/limb_regraft_keeps_donor_species/start()
 	var/mob/living/carbon/human/donor = allocate(/mob/living/carbon/human, run_loc_bottom_left, "Vox")
 	var/mob/living/carbon/human/recipient = allocate(/mob/living/carbon/human, run_loc_bottom_left, "Vox")
