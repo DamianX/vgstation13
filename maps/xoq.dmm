@@ -9282,6 +9282,7 @@
 /area/maintenance/fsmaint)
 "apk" = (
 /obj/machinery/conveyor{
+	dir = 1;
 	id_tag = "secdisposal"
 	},
 /obj/structure/window/reinforced{
@@ -13420,7 +13421,9 @@
 	dir = 1;
 	pixel_y = -23
 	},
-/obj/machinery/atmospherics/unary/heat_reservoir/heater,
+/obj/machinery/atmospherics/unary/heat_reservoir/heater{
+	dir = 1
+	},
 /turf/simulated/floor,
 /area/engineering/atmos)
 "aws" = (
@@ -38020,7 +38023,7 @@
 "bvt" = (
 /obj/machinery/mineral/stacking_machine{
 	id_tag = "recycling_stacker";
-	in_dir = 4;
+	in_dir = 8;
 	out_dir = 1
 	},
 /turf/simulated/floor/plating,
@@ -38028,8 +38031,8 @@
 "bvu" = (
 /obj/machinery/mineral/processing_unit/recycle{
 	id_tag = "recycling_smelter";
-	in_dir = 4;
-	out_dir = 8
+	in_dir = 8;
+	out_dir = 4
 	},
 /turf/simulated/floor/plating,
 /area/maintenance/disposal)
@@ -57653,7 +57656,9 @@
 	name = "Toxins"
 	})
 "cfx" = (
-/obj/machinery/atmospherics/unary/portables_connector,
+/obj/machinery/atmospherics/unary/portables_connector{
+	dir = 1
+	},
 /obj/machinery/requests_console{
 	department = "Science";
 	departmentType = 2;
@@ -57732,7 +57737,9 @@
 /turf/simulated/floor,
 /area/mine/production)
 "cfE" = (
-/obj/machinery/atmospherics/unary/portables_connector,
+/obj/machinery/atmospherics/unary/portables_connector{
+	dir = 1
+	},
 /obj/effect/decal/warning_stripes{
 	icon_state = "warning";
 	tag = "icon-warning (NORTH)"
@@ -58242,7 +58249,9 @@
 /turf/simulated/floor/plating,
 /area/maintenance/asmaint2)
 "cgE" = (
-/obj/machinery/atmospherics/unary/portables_connector,
+/obj/machinery/atmospherics/unary/portables_connector{
+	dir = 1
+	},
 /obj/effect/decal/warning_stripes{
 	dir = 6;
 	icon_state = "warning";
@@ -60814,7 +60823,9 @@
 /turf/simulated/floor,
 /area/engineering/atmos)
 "clv" = (
-/obj/machinery/atmospherics/unary/cold_sink/freezer,
+/obj/machinery/atmospherics/unary/cold_sink/freezer{
+	dir = 1
+	},
 /turf/simulated/floor,
 /area/engineering/atmos)
 "clw" = (
@@ -67644,6 +67655,7 @@
 /area/maintenance/incinerator)
 "cyq" = (
 /obj/machinery/atmospherics/unary/tank/toxins{
+	dir = 1;
 	starting_volume = 3200
 	},
 /turf/simulated/floor{
@@ -67652,6 +67664,7 @@
 /area/maintenance/incinerator)
 "cyr" = (
 /obj/machinery/atmospherics/unary/tank/oxygen{
+	dir = 1;
 	starting_volume = 3200
 	},
 /turf/simulated/floor{
@@ -76239,7 +76252,9 @@
 /turf/simulated/floor,
 /area/engineering/burn_chamber)
 "cNb" = (
-/obj/machinery/atmospherics/unary/portables_connector,
+/obj/machinery/atmospherics/unary/portables_connector{
+	dir = 1
+	},
 /obj/effect/decal/warning_stripes{
 	icon_state = "bot"
 	},
@@ -76249,7 +76264,9 @@
 	},
 /area/engineering/burn_chamber)
 "cNc" = (
-/obj/machinery/atmospherics/unary/portables_connector,
+/obj/machinery/atmospherics/unary/portables_connector{
+	dir = 1
+	},
 /obj/effect/decal/warning_stripes{
 	icon_state = "bot"
 	},
@@ -76751,12 +76768,14 @@
 /area/engineering/burn_chamber)
 "cNV" = (
 /obj/machinery/atmospherics/binary/pump{
+	dir = 1;
 	name = "Hot Fill Pump"
 	},
 /turf/simulated/floor/plating,
 /area/engineering/burn_chamber)
 "cNW" = (
 /obj/machinery/atmospherics/binary/pump{
+	dir = 1;
 	name = "Cold Fill Pump"
 	},
 /turf/simulated/floor/plating,
@@ -77124,7 +77143,9 @@
 /turf/simulated/floor,
 /area/engineering/burn_chamber)
 "cOE" = (
-/obj/machinery/atmospherics/pipe/manifold/insulated/hidden,
+/obj/machinery/atmospherics/pipe/manifold/insulated/hidden{
+	dir = 1
+	},
 /obj/machinery/meter{
 	name = "Hot Loop"
 	},
@@ -80136,7 +80157,9 @@
 /turf/simulated/floor,
 /area/engineering/supermatter_room)
 "cUy" = (
-/obj/machinery/atmospherics/unary/portables_connector,
+/obj/machinery/atmospherics/unary/portables_connector{
+	dir = 1
+	},
 /turf/simulated/floor,
 /area/engineering/supermatter_room)
 "cUz" = (
@@ -80182,7 +80205,7 @@
 /area/engineering/supermatter_room)
 "cUE" = (
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging/junction{
-	dir = 4
+	dir = 8
 	},
 /obj/structure/grille,
 /obj/structure/window/reinforced{
@@ -81202,7 +81225,7 @@
 /area/engineering/supermatter_room)
 "cWi" = (
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging/junction{
-	dir = 4
+	dir = 8
 	},
 /obj/structure/grille,
 /obj/structure/window/reinforced{
@@ -90000,7 +90023,9 @@
 	},
 /area/research_outpost/xenobot)
 "dwY" = (
-/obj/machinery/atmospherics/unary/portables_connector,
+/obj/machinery/atmospherics/unary/portables_connector{
+	dir = 1
+	},
 /obj/effect/decal/warning_stripes{
 	dir = 4;
 	icon_state = "warning";
@@ -94089,7 +94114,9 @@
 /area)
 "dTJ" = (
 /obj/machinery/portable_atmospherics/hydroponics,
-/obj/machinery/atmospherics/unary/portables_connector,
+/obj/machinery/atmospherics/unary/portables_connector{
+	dir = 1
+	},
 /turf/simulated/floor/grass,
 /area/research_outpost/xenobot)
 "dTK" = (
@@ -96656,7 +96683,9 @@
 	d2 = 8;
 	icon_state = "2-8"
 	},
-/obj/structure/disposalpipe/junction,
+/obj/structure/disposalpipe/junction{
+	dir = 1
+	},
 /turf/simulated/floor{
 	dir = 4;
 	icon_state = "barber"
@@ -100010,7 +100039,9 @@
 	name = "Toxins"
 	})
 "eeO" = (
-/obj/structure/disposaloutlet,
+/obj/structure/disposaloutlet{
+	dir = 1
+	},
 /obj/structure/window/reinforced,
 /obj/structure/window/reinforced{
 	dir = 8
@@ -100793,6 +100824,7 @@
 "egn" = (
 /obj/structure/plasticflaps/mining,
 /obj/machinery/conveyor{
+	dir = 1;
 	id_tag = "anotempload"
 	},
 /obj/effect/decal/warning_stripes{
@@ -101376,6 +101408,7 @@
 /area/research_outpost/maint)
 "ehn" = (
 /obj/machinery/conveyor{
+	dir = 1;
 	id_tag = "anotempload"
 	},
 /obj/effect/decal/warning_stripes{
@@ -102382,6 +102415,7 @@
 /area/mine/explored)
 "ejl" = (
 /obj/machinery/conveyor{
+	dir = 1;
 	id_tag = "anotempload"
 	},
 /turf/unsimulated/floor/airless{
@@ -102718,6 +102752,7 @@
 /area/research_outpost/gearstore)
 "eka" = (
 /obj/machinery/conveyor{
+	dir = 1;
 	id_tag = "anominerals"
 	},
 /turf/simulated/floor{
@@ -104185,7 +104220,9 @@
 	},
 /area/vox_trading_post/trade_processing)
 "ens" = (
-/obj/machinery/atmospherics/unary/tank/oxygen,
+/obj/machinery/atmospherics/unary/tank/oxygen{
+	dir = 1
+	},
 /turf/unsimulated/floor/airless{
 	icon_state = "asteroidplating"
 	},
@@ -104447,7 +104484,9 @@
 	},
 /area/vox_trading_post/trading_floor)
 "enT" = (
-/obj/machinery/atmospherics/pipe/manifold/filtering/hidden,
+/obj/machinery/atmospherics/pipe/manifold/filtering/hidden{
+	dir = 1
+	},
 /turf/unsimulated/floor/airless{
 	icon_state = "asteroidplating"
 	},
@@ -106741,7 +106780,7 @@
 /area/mine/west_outpost)
 "etn" = (
 /obj/machinery/conveyor{
-	dir = 4;
+	dir = 8;
 	id_tag = "mining_west"
 	},
 /turf/simulated/floor{
@@ -108624,7 +108663,9 @@
 /area/mine/production)
 "exd" = (
 /obj/machinery/mineral/processing_unit{
-	id_tag = "mining_smelter"
+	id_tag = "mining_smelter";
+	in_dir = 2;
+	out_dir = 1
 	},
 /turf/simulated/floor{
 	icon_state = "floorgrime"
@@ -108890,7 +108931,10 @@
 /turf/simulated/floor,
 /area/mine/production)
 "exG" = (
-/obj/machinery/mineral/mint,
+/obj/machinery/mineral/mint{
+	in_dir = 4;
+	out_dir = 8
+	},
 /turf/simulated/floor,
 /area/mine/production)
 "exI" = (
@@ -114604,16 +114648,6 @@
 	},
 /turf/space,
 /area/mine/living_quarters)
-"mCM" = (
-/obj/structure/plasticflaps/mining,
-/obj/machinery/conveyor{
-	dir = 8;
-	id_tag = "mining_internal"
-	},
-/turf/simulated/floor{
-	icon_state = "floorgrime"
-	},
-/area/mine/production)
 "mFf" = (
 /obj/structure/bed/chair/wood/wings{
 	dir = 8
@@ -114675,6 +114709,13 @@
 	icon_state = "white"
 	},
 /area/science/xenobiology)
+"vfz" = (
+/obj/machinery/atmospherics/unary/vent{
+	dir = 1
+	},
+/obj/structure/catwalk,
+/turf/space,
+/area)
 
 (1,1,1) = {"
 aaa
@@ -264978,7 +265019,7 @@ cAw
 czB
 cyn
 cxs
-cuO
+vfz
 cvF
 aaa
 aah
@@ -1224270,7 +1224311,7 @@ esE
 esE
 esE
 esE
-mCM
+exu
 esE
 esE
 esE
