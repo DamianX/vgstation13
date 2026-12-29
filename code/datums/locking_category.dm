@@ -45,7 +45,7 @@
 // Updates the position for AM.
 /datum/locking_category/proc/update_lock(var/atom/movable/AM)
 	if(flags & LOCKED_STAY_INSIDE)
-		if(owner.loc != AM.loc)
+		if(AM.loc != owner) // Moving it to where it already is would call Exited()
 			AM.forceMove(owner)
 		return
 	var/new_x = x_offset
