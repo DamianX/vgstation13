@@ -93,6 +93,7 @@
 #include "reach_checks.dm"
 #include "reagent_ids.dm"
 #include "reagent_recipe_collisions.dm"
+#include "record_namesakes.dm"
 #include "rig_power.dm"
 #include "rig_radials.dm"
 #include "roulette_revolver.dm"

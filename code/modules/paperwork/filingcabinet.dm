@@ -113,11 +113,9 @@
 /obj/structure/filingcabinet/security/attack_hand(mob/user as mob)
 	if(virgin)
 		for(var/datum/data/record/G in data_core.general)
-			var/datum/data/record/S
-			for(var/datum/data/record/R in data_core.security)
-				if((R.fields["name"] == G.fields["name"] || R.fields["id"] == G.fields["id"]))
-					S = R
-					break
+			var/datum/data/record/S = data_core.find_linked_record(G, data_core.general, data_core.security)
+			if(!S)
+				continue
 			var/obj/item/weapon/paper/P = new /obj/item/weapon/paper(src)
 
 			P.info = {"<CENTER><B>Security Record</B></CENTER><BR>
@@ -143,11 +141,9 @@
 /obj/structure/filingcabinet/medical/attack_hand(mob/user as mob)
 	if(virgin)
 		for(var/datum/data/record/G in data_core.general)
-			var/datum/data/record/M
-			for(var/datum/data/record/R in data_core.medical)
-				if((R.fields["name"] == G.fields["name"] || R.fields["id"] == G.fields["id"]))
-					M = R
-					break
+			var/datum/data/record/M = data_core.find_linked_record(G, data_core.general, data_core.medical)
+			if(!M)
+				continue
 			var/obj/item/weapon/paper/P = new /obj/item/weapon/paper(src)
 
 			P.info = {"<CENTER><B>Medical Record</B></CENTER><BR>

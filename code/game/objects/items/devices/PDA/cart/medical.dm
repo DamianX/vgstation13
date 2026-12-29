@@ -66,15 +66,10 @@
         return
     if(href_list["Medical Records"])
         var/datum/data/record/R = locate(href_list["Medical Records"])
-        var/datum/data/record/M = locate(href_list["Medical Records"])
         mode = 1
         if (R in data_core.general)
-            for (var/datum/data/record/E in data_core.medical)
-                if ((E.fields["name"] == R.fields["name"] || E.fields["id"] == R.fields["id"]))
-                    M = E
-                    break
             active1 = R
-            active2 = M
+            active2 = data_core.find_linked_record(R, data_core.general, data_core.medical)
     refresh_pda()
 
 /datum/pda_app/cart/scanner/medical

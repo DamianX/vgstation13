@@ -233,15 +233,11 @@
 				var/datum/data/record/record = locate(href_list["med_rec"])
 				if(record)
 					var/datum/data/record/R = record
-					var/datum/data/record/M = record
 					if (!( data_core.general.Find(R) ))
 						temp = "Unable to locate requested medical record. Record may have been deleted, or never have existed."
 					else
-						for(var/datum/data/record/E in data_core.medical)
-							if ((E.fields["name"] == R.fields["name"] || E.fields["id"] == R.fields["id"]))
-								M = E
 						medicalActive1 = R
-						medicalActive2 = M
+						medicalActive2 = data_core.find_linked_record(R, data_core.general, data_core.medical)
 		if(SOFT_SS)
 			if(!secHUD)
 				apply_hud_by_type(/datum/visioneffect/security/arrest)
@@ -251,15 +247,11 @@
 				var/datum/data/record/record = locate(href_list["sec_rec"])
 				if(record)
 					var/datum/data/record/R = record
-					var/datum/data/record/M = record
 					if (!( data_core.general.Find(R) ))
 						temp = "Unable to locate requested security record. Record may have been deleted, or never have existed."
 					else
-						for(var/datum/data/record/E in data_core.security)
-							if ((E.fields["name"] == R.fields["name"] || E.fields["id"] == R.fields["id"]))
-								M = E
 						securityActive1 = R
-						securityActive2 = M
+						securityActive2 = data_core.find_linked_record(R, data_core.general, data_core.security)
 		if(SOFT_UT)
 			if(href_list["toggle"])
 				universal_speak = !universal_speak

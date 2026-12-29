@@ -475,17 +475,11 @@
 
 			if (href_list["d_rec"])
 				var/datum/data/record/R = locate(href_list["d_rec"])
-				var/datum/data/record/M = locate(href_list["d_rec"])
 				if (!( data_core.general.Find(R) ))
 					temp = "Record Not Found!"
 					return
-				for(var/datum/data/record/E in data_core.medical)
-					if ((E.fields["name"] == R.fields["name"] || E.fields["id"] == R.fields["id"]))
-						M = E
-					else
-						//Foreach continue //goto(2540)
 				active1 = R
-				active2 = M
+				active2 = data_core.find_linked_record(R, data_core.general, data_core.medical)
 				screen = 4
 
 			if (href_list["new"])
@@ -541,11 +535,7 @@
 				if (!( active2 ))
 					temp = text("Could not locate record [].", sanitize(t1))
 				else
-					for(var/datum/data/record/E in data_core.general)
-						if ((E.fields["name"] == active2.fields["name"] || E.fields["id"] == active2.fields["id"]))
-							active1 = E
-						else
-							//Foreach continue //goto(3334)
+					active1 = data_core.find_linked_record(active2, data_core.medical, data_core.general)
 					screen = 4
 
 			if (href_list["print_p"])

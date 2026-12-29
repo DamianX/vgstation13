@@ -66,15 +66,10 @@
 		return
 	if(href_list["Security Records"])
 		var/datum/data/record/R = locate(href_list["Security Records"])
-		var/datum/data/record/S = locate(href_list["Security Records"])
 		mode = 1
 		if (R in data_core.general)
-			for (var/datum/data/record/E in data_core.security)
-				if ((E.fields["name"] == R.fields["name"] || E.fields["id"] == R.fields["id"]))
-					S = E
-					break
 			active1 = R
-			active2 = S
+			active2 = data_core.find_linked_record(R, data_core.general, data_core.security)
 	refresh_pda()
 
 /datum/pda_app/cart/scanner/hailer
