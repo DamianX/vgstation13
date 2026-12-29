@@ -124,6 +124,31 @@
 	test_human.clean_act(CLEANLINESS_WATER, ALL_LIMBS)
 	TEST_ASSERT_EQUAL(test_pen.cant_drop, FALSE, "Splashing the whole body did not unglue the held pen.")
 
+/// Letting go of the offhand drops an item that needs both hands, so glue has to keep both hands on it.
+/datum/unit_test/human/glued_two_handed_item_stays_held/start()
+	var/mob/living/carbon/human/test_human = allocate(/mob/living/carbon/human)
+	var/obj/item/weapon/batteringram/test_ram = allocate(/obj/item/weapon/batteringram)
+	TEST_ASSERT(test_human.put_in_active_hand(test_ram), "the human could not pick up the battering ram")
+	TEST_ASSERT_NOTNULL(test_ram.wielded, "the battering ram is not held in both hands")
+	test_ram.glue_act(1 MINUTES, GLUE_STATE_TEMP)
+
+	var/obj/item/weapon/reagent_containers/glass/beaker/test_beaker = allocate(/obj/item/weapon/reagent_containers/glass/beaker)
+	test_beaker.reagents.add_reagent(CONDENSEDCAPSAICIN, 20)
+	test_beaker.reagents.reaction(test_human, TOUCH)
+	test_human.update_canmove()
+	TEST_ASSERT(test_human.lying, "pepper spray did not knock the human down, so this test proves nothing")
+	TEST_ASSERT(test_human.is_holding_item(test_ram), "pepper spray made the human drop a glued battering ram")
+
+	test_human.drop_item(test_ram.wielded)
+	TEST_ASSERT(test_human.is_holding_item(test_ram), "letting go with the offhand dropped a glued battering ram")
+
+	test_ram.wielded.attack_self(test_human)
+	TEST_ASSERT(test_human.is_holding_item(test_ram), "using the offhand in hand dropped a glued battering ram")
+
+	var/datum/organ/external/offhand_organ = test_human.find_organ_by_grasp_index(test_human.is_holding_item(test_ram.wielded))
+	offhand_organ.droplimb(TRUE)
+	TEST_ASSERT(!test_human.is_holding_item(test_ram), "losing a hand did not drop a glued battering ram")
+
 /// A splash must clean worn items that cover no body part (or only flags like HIDETAIL) by the slot they are worn in; a suit covering another part is left alone.
 /datum/unit_test/human/clean_act_uncovered_worn_items/start()
 	var/mob/living/carbon/human/test_human = allocate(/mob/living/carbon/human)

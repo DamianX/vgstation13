@@ -1306,7 +1306,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 /datum/organ/external/proc/process_grasp(var/obj/item/c_hand, var/hand_name)
 	if(!c_hand)
 		return
-	if(c_hand.cant_drop)
+	if(c_hand.is_stuck_to_hand(owner))
 		return
 
 	if(is_organic() && is_broken() && !istype(c_hand,/obj/item/tk_grab))

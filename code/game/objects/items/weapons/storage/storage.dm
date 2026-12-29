@@ -282,7 +282,7 @@
 
 	if(src.loc == W)
 		return 0 //Means the item is already in the storage item
-	if(usr && (W.cant_drop > 0))
+	if(usr && W.is_stuck_to_hand(usr))
 		if(!stop_messages)
 			to_chat(usr,"<span class='notice'>You can't let go of \the [W]!</span>")
 		return 0 //Item is stuck to our hands

@@ -25,6 +25,12 @@
 /obj/item/offhand/on_give(mob/living/carbon/giver, mob/living/carbon/receiver)
 	return FALSE
 
+// Letting go of the offhand drops an item that needs both hands, see /obj/item/proc/unwield().
+/obj/item/offhand/is_stuck_to_hand(mob/holder)
+	if(wielding && wielding.loc == holder && (wielding.flags & MUSTTWOHAND) && !(M_STRONG in holder.mutations))
+		return wielding.is_stuck_to_hand(holder)
+	return ..()
+
 /obj/item/offhand/dropped(user)
 	if(!wielding)
 		qdel(src)
@@ -51,6 +57,9 @@
 /obj/item/offhand/attack_self(mob/user)
 	if(!wielding)
 		qdel(src)
+		return null
+	if(is_stuck_to_hand(user))
+		to_chat(user, "<span class='warning'>You can't let go of \the [wielding]!</span>")
 		return null
 	return wielding.unwield(user)
 
