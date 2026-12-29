@@ -12,7 +12,7 @@
 
 	visible = FALSE
 	for (var/mob/living/M in viewers(my_artifact))
-		if(!M.isUnconscious() && !is_blind(M))
+		if(!M.isUnconscious() && !M.is_blind())
 			if(dir_trigger && (M.dir == get_cardinal_dir(M, my_artifact)))
 				visible = TRUE
 			else if(!dir_trigger)

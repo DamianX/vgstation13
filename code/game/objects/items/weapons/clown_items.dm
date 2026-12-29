@@ -235,7 +235,7 @@
 		var/visible = FALSE
 
 		for (var/mob/living/M in viewers(src))
-			if(!M.isUnconscious() && !is_blind(M))
+			if(!M.isUnconscious() && !M.is_blind())
 				visible = TRUE
 				break
 

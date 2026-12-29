@@ -1895,9 +1895,13 @@ Use this proc preferably at the end of an equipment loadout
 	return 1
 
 /mob/proc/is_blind()
-	if((sdisabilities & BLIND) || (sight & BLIND) || blinded || paralysis)
+	if(has_blindness_disability() || (sight & BLIND) || blinded || paralysis)
 		return 1
 	return 0
+
+//Whether permanent blindness (from genetics, for example) affects this mob
+/mob/proc/has_blindness_disability()
+	return sdisabilities & BLIND
 
 /mob/proc/is_mute()
 	if(sdisabilities & MUTE || say_mute)

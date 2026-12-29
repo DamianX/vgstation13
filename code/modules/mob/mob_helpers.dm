@@ -586,13 +586,6 @@ var/list/list/zones = list(list(LIMB_HEAD,LIMB_LEFT_ARM,LIMB_LEFT_HAND,LIMB_LEFT
 		var/mob/living/carbon/human/H = src
 		H.set_attack_type(ATTACK_BITE)
 
-/proc/is_blind(A)
-	if(istype(A, /mob/living/carbon))
-		var/mob/living/carbon/C = A
-		if(C.blinded != null)
-			return 1
-	return 0
-
 /proc/get_multitool(mob/user as mob)
 	// Get tool
 	var/obj/item/device/multitool/P
