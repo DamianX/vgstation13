@@ -32,6 +32,7 @@
 	occupant_message("<span class='red'><b>You start to drill [target]!</b></span>")
 	var/C = chassis.loc
 	var/T = target.loc	//why were these backwards? we may never know -Pete & Bauds, years apart
+	var/turf/unsimulated/floor/sandy_floor = target
 
 	if(istype(target, /turf/simulated/wall/invulnerable))
 		occupant_message("<span class='red'>[target] is too durable to drill through.</span>")
@@ -59,7 +60,7 @@
 		start_cooldown(delay_mult)
 		addtimer(new /callback(src, nameof(src::drill_mineral_finished()), target, C), equip_cooldown * delay_mult)
 
-	else if(istype(target, /turf/unsimulated/floor/asteroid)) //Digging for sand
+	else if(istype(sandy_floor) && sandy_floor.sand_type) //Digging for sand
 		var/delay_mult = 1/MECHDRILL_SAND_SPEED
 		start_cooldown(delay_mult)
 		addtimer(new /callback(src, nameof(src::drill_sand_finished()), target, C), equip_cooldown * delay_mult)
@@ -133,7 +134,9 @@
 			var/obj/mecha/working/W = chassis
 			ore_box = W.ore_box
 			hydraulic_clamp = W.hydraulic_clamp
-		for(var/turf/unsimulated/floor/asteroid/M in range(chassis,1)) //Get a 3x3 area around the mech
+		for(var/turf/unsimulated/floor/M in range(chassis,1)) //Get a 3x3 area around the mech
+			if(!M.sand_type)
+				continue
 			if(get_dir(chassis,M)&chassis.dir || istype(src, /obj/item/mecha_parts/mecha_equipment/tool/drill/diamonddrill)) //Only dig frontmost 1x3 unless the drill is diamond
 				M.gets_dug()
 				if(hydraulic_clamp && ore_box)

@@ -6,6 +6,16 @@
 
 	holomap_draw_override = HOLOMAP_DRAW_PATH
 
+	var/dug = FALSE // Has it been dug up already?
+	var/sand_type = null // The ore you get by digging it up. Null if it can't be dug
+
+/turf/unsimulated/floor/proc/gets_dug()
+	if(dug || !sand_type)
+		return
+	drop_stack(sand_type, src, 5)
+	dug = TRUE
+	update_icon()
+
 /turf/unsimulated/floor/ex_act(severity)
 	switch(severity)
 		if(1.0)

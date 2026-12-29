@@ -82,6 +82,24 @@
 		return FALSE
 
 
+/turf/unsimulated/floor/planetary/proc/dig_sand(var/obj/item/weapon/pickaxe/I,var/mob/user)
+	if(get_turf(user) != user.loc)
+		return
+	if(!(I.diggables & DIG_SOIL))
+		to_chat(user, "<span class='rose'>You can't dig soft soil with \the [I].</span>")
+		return
+	if(dug)
+		to_chat(user, "<span class='rose'>This area has already been dug.</span>")
+		return
+	playsound(src, 'sound/effects/rustle1.ogg', 50, 1)
+	if(do_after(user, src, MINE_DURATION * I.toolspeed))
+		playsound(src, 'sound/items/shovel.ogg', 50, 1)
+		gets_dug()
+
+/turf/unsimulated/floor/planetary/update_icon()
+	if(dug)
+		icon_state = "[base_icon_state]_dug"
+
 /turf/unsimulated/floor/planetary/attackby(var/obj/item/I, var/mob/user)
 	if(pickaxe_conversion_turf)
 		var/pickaxe_factor=item_pickaxe_ability(I,user)
@@ -91,6 +109,8 @@
 		var/shovel_factor=item_shovel_ability(I,user)
 		if(shovel_factor)
 			return shovel_modify(I,user,shovel_factor)
+	if(sand_type && istype(I,/obj/item/weapon/pickaxe))
+		return dig_sand(I,user)
 	return ..()
 
 //Caves
@@ -119,6 +139,7 @@
 	icon = 'icons/turf/planetary/desert.dmi'
 	icon_state = "desert"
 	base_icon_state = "desert"
+	sand_type = /obj/item/stack/ore/glass
 	edge_priority = SAND_EDGE_PRIORITY
 	edge_flags = EDGE_CARDINAL|EDGE_OUTER_DIAGONAL
 
@@ -304,6 +325,7 @@
 	icon = 'icons/turf/planetary/shrouded.dmi'
 	icon_state = "shrouded0"
 	base_icon_state = "shrouded"
+	sand_type = /obj/item/stack/ore/glass
 	variance = 80
 	min_icon_states = 1
 	max_icon_states = 8
