@@ -23,6 +23,7 @@
 #include "display_coords.dm"
 #include "dna_and_disabilities.dm"
 #include "docking.dm"
+#include "door_timestop.dm"
 #include "drift_channels.dm"
 #include "dynamic_mode.dm"
 #include "edge_drift.dm"
