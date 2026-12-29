@@ -271,13 +271,36 @@
 			roles += player.mind.assigned_role
 	return roles
 
-/datum/mind/proc/find_syndicate_uplink(datum/component/uplink/true_uplink)
+// The uplinks given to this mind by its roles, wherever they are now
+/datum/mind/proc/get_role_uplinks()
+	. = list()
+	for(var/role_id in antag_roles)
+		var/datum/role/traitor/R = antag_roles[role_id]
+		if(istype(R) && R.uplink)
+			. += R.uplink
+
+// With skip_others_uplinks, uplinks that belong to another mind's role are ignored
+/datum/mind/proc/find_syndicate_uplink(datum/component/uplink/true_uplink, skip_others_uplinks = FALSE)
+	var/list/own_uplinks = get_role_uplinks()
+	var/list/others_uplinks = list()
+	if(skip_others_uplinks)
+		for(var/datum/mind/other in ticker.minds - src)
+			others_uplinks += other.get_role_uplinks()
+			var/datum/role/divergentclone/clone_role = other.GetRole(DIVERGENTCLONE)
+			if(clone_role?.uplink)
+				others_uplinks += clone_role.uplink
+
+	var/datum/component/uplink/found_uplink
 	for (var/obj/item/I in get_contents_in_object(current, /obj/item))
 		var/datum/component/uplink/uplink_comp = I.get_component(/datum/component/uplink)
-		if(uplink_comp)
+		if(!uplink_comp)
+			continue
+		if(uplink_comp in own_uplinks) // Their own uplink comes before any they took from someone else
 			return uplink_comp
+		if(!found_uplink && !(uplink_comp in others_uplinks))
+			found_uplink = uplink_comp
 
-	return true_uplink // returns the uplink they spawned with rather than the one they are currently carrying, or null
+	return found_uplink || true_uplink // returns the uplink they spawned with rather than the one they are currently carrying, or null
 
 /datum/mind/proc/take_uplink()
 	var/datum/component/uplink/H = find_syndicate_uplink()

@@ -95,7 +95,8 @@ var/list/assassination_objectives = list()
 		if (A.syndicate_checked)
 			continue
 
-		var/datum/component/uplink/owner_uplink = owner.find_syndicate_uplink()
+		//The victor may be carrying uplinks looted from their targets, which they can't be paid through.
+		var/datum/component/uplink/owner_uplink = owner.find_syndicate_uplink(skip_others_uplinks = TRUE)
 		var/datum/component/uplink/enemy_uplink = target.find_syndicate_uplink(enemy.uplink)
 		//chances are the target's uplink is no longer on their mind.current especially if they got decapitated or such.
 		//by associating the uplink with the role we can at least try and get the TCs out of it.
