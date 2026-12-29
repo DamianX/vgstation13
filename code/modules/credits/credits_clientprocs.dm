@@ -4,6 +4,7 @@
 	//This technically does cause a mysterious overhead of having a 5kb html file in an invisible browser for your entire play session.
 	//Will it cause problems? Probably not, but this is BYOND, so if any mysterious invisible HTML browser problem starts to happen down the line... remember this comment.
 	src << output(end_credits.file, end_credits.control)
+	received_credits_page = TRUE
 
 /client/proc/download_credits()
 	if(prefs.get_pref(/datum/preference_setting/enum/credits) == CREDITS_NEVER)

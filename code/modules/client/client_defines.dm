@@ -101,6 +101,7 @@
 	var/last_ambient_noise //no repeats.
 	var/ambience_buffer // essentially world.time + the length of the ambience sound file. this is to prevent overlap.
 
+	var/received_credits_page = FALSE
 	var/received_credits = FALSE
 	var/received_roundend_audio = FALSE
 

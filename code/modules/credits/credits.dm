@@ -103,6 +103,25 @@ var/global/datum/credits/end_credits = new
 	finalized = TRUE
 
 /*
+ * load_page():
+ * Send the empty credits page to every client that doesn't have it yet, and give them time to load it.
+ * Nothing else we send to a client does anything until the page has loaded.
+ * Called by on_round_end() and on_world_reboot_start()
+*/
+/datum/credits/proc/load_page()
+	var/page_sent = FALSE
+	for(var/client/C in clients)
+		if(C.received_credits_page)
+			continue
+		C.clear_credits()
+		page_sent = TRUE
+	// If players get errors about "setAudio", consider increasing this or
+	// implementing a way for the page to signal to the server that it is done loading,
+	// and only call credits_audio for that client after that.
+	if(page_sent)
+		sleep(2 SECONDS)
+
+/*
  * send2clients():
  * Take our packaged JS arguments and ship them to clients, BUT DON'T PLAY YET.
  * Called by on_world_reboot_start()
@@ -134,14 +153,7 @@ var/global/datum/credits/end_credits = new
 	draft()
 	if(change_credits_song)
 		determine_round_end_song()
-	for(var/client/C in clients)
-		C.clear_credits()
-	// This is intended to wait until clients have had a chance to load and
-	// run the page sent by clear_credits.
-	// If players get errors about "setAudio", consider increasing this or
-	// implementing a way for the page to signal to the server that it is done loading,
-	// and only call credits_audio for that client after that.
-	sleep(2 SECONDS)
+	load_page()
 	for(var/client/C in clients)
 		C.credits_audio(preload_only = TRUE) //Credits preference set to "No Reruns" should still preload, since we still don't know if the episode is a rerun. If audio time comes and the episode is a rerun, then we can start preloading the jingle instead.
 
@@ -156,6 +168,7 @@ var/global/datum/credits/end_credits = new
 		draft()
 	if(!finalized) //In case for some unknowable reason an admin vareditting the credits already proccall-finalized them?
 		finalize()
+	load_page() //For players who joined after the round ended, or everyone if on_round_end was never called.
 	send2clients()
 	for(var/client/C in clients)
 		if(!C.prefs)
