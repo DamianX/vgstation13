@@ -7,6 +7,10 @@
 	light_color = LIGHT_COLOR_GREEN
 	windowtype = "snackbar_machine"
 
+/obj/machinery/chem_master/snackbar_machine/New()
+	. = ..()
+	component_parts += new /obj/item/weapon/stock_parts/manipulator //its board needs one more than the ChemMaster's
+
 /obj/machinery/chem_master/snackbar_machine/Topic(href, href_list)
 
 	if(href_list["close"])

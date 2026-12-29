@@ -42,6 +42,7 @@
 		/obj/item/weapon/stock_parts/micro_laser,
 		/obj/item/weapon/stock_parts/scanning_module,
 		/obj/item/weapon/stock_parts/scanning_module,
+		/obj/item/weapon/reagent_containers/glass/beaker,
 	)
 
 	RefreshParts()
