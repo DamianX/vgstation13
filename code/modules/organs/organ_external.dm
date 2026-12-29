@@ -1166,6 +1166,10 @@ Note that amputating the affected organ does in fact remove the infection from t
 		src.brute_dam = organ.brute_dam
 		src.burn_dam = organ.burn_dam
 		on_attach(organ)
+		//When a limb is destroyed rather than cut off, its products (like teeth) stay on the body. The new limb's take their place
+		for(var/datum/butchering_product/B in owner.butchering_drops)
+			if(B.stored_in_organ == organ.part)
+				owner.butchering_drops -= B
 		owner.butchering_drops += organ.butchering_drops
 
 		//Transfer any internal_organs from the organ item to the body
@@ -1886,17 +1890,9 @@ Note that amputating the affected organ does in fact remove the infection from t
 	update_icon(H)
 
 	for(var/datum/butchering_product/B in H.butchering_drops) //Go through all butchering products (like teeth) in the parent
-		if(B.stored_in_organ == src.part) //If they're stored in our organ,
-
-			var/datum/butchering_product/new_bp = new B.type() //Create a new butchering_product datum to go into the head!
-			new_bp.amount = B.amount
-			B.amount = 0 //Transfer the found product's amount to the new datum
-
-			src.butchering_drops += new_bp
+		if(B.stored_in_organ == src.part) //If they're stored in our organ, move them to it
 			H.butchering_drops -= B
-
-			//The reason why B isn't just transferred from H.butchering_drops to src.butchering_drops is:
-			//on examine(), each butchering drop's "desc_modifier()" is added to the description. This adds stuff like "he HAS NO TEETH AT ALL!!!" to the resulting description.
+			src.butchering_drops += B
 
 /obj/item/organ/external/proc/post_creation(datum/organ/external/organ_datum)
 	return
