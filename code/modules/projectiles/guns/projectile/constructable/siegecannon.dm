@@ -165,10 +165,15 @@
 	flipMob.throw_at(target, wFuel*2, 32, 1, 1)
 	var/flips = 0
 	while(flipMob.throwing)
-		flipMob.transform = turn(flipMob.transform, 45)
+		if(!(flips % 8))	//A full turn every 8 ticks. Each one ends on the transform it started from, so lying down, getting up and size changes still work
+			var/matrix/pose = flipMob.transform
+			animate(flipMob, transform = turn(pose, 90), time = 2)
+			animate(transform = turn(pose, 180), time = 2)
+			animate(transform = turn(pose, 270), time = 2)
+			animate(transform = pose, time = 2)
 		flips++
 		sleep(1)
-	flipMob.transform = null
+	animate(flipMob)	//Stop mid-turn
 	if(ishuman(flipMob))
 		var/mob/living/carbon/human/H = flipMob
 		if(!clumsy_check(H) && flips >= 8)
