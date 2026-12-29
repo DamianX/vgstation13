@@ -30,7 +30,7 @@
 	qdel(src)
 
 /mob/living/proc/init_butchering_list()
-	if(butchering_drops && butchering_drops.len) //Already initialized
+	if(butchering_drops) //Already initialized. It can be empty: a severed head takes the teeth with it
 		return
 
 	var/list/animal_butchering_products = get_butchering_products()

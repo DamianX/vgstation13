@@ -922,6 +922,7 @@
 			affected.status = 0
 			affected.amputated = 0
 			affected.destspawn = 0
+			butchering_drops += B.butchering_drops
 			update_body()
 			updatehealth()
 			UpdateDamageIcon()

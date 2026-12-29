@@ -200,3 +200,50 @@
 
 	var/icon/expected = icon('icons/mob/human_races/vox/r_voxemrl.dmi', "l_arm")
 	TEST_ASSERT_EQUAL(icon2base64(recipient_arm.get_icon()), icon2base64(expected), "A regrafted vox arm took the recipient's colours instead of keeping the donor's.")
+
+/// Counts the teeth on a body or on a severed head. Returns "teeth/full set" for every set on it.
+/datum/unit_test/human/proc/count_teeth(list/butchering_drops)
+	var/list/sets = list()
+	for(var/datum/butchering_product/teeth/T in butchering_drops)
+		sets += "[T.amount]/[T.initial_amount]"
+	return sets.Join(", ")
+
+/// Skrell have nothing but teeth to butcher, and the size of their full set is random.
+/datum/unit_test/human/severed_head_keeps_teeth/start()
+	var/mob/living/carbon/human/skrell = allocate(/mob/living/carbon/human, run_loc_bottom_left, "Skrell")
+	var/datum/butchering_product/teeth/teeth = locate() in skrell.butchering_drops
+	teeth.initial_amount = 100 // More than a Skrell can have, so a new set can't match it by chance
+	teeth.amount = 95
+
+	var/datum/organ/external/head/head = skrell.get_organ(LIMB_HEAD)
+	var/obj/item/organ/external/head/head_item = head.droplimb(TRUE, TRUE, TRUE, FALSE)
+	TEST_ASSERT_EQUAL(skrell.stat, DEAD, "The Skrell survived losing their head.")
+	TEST_ASSERT_EQUAL(count_teeth(head_item.butchering_drops), "95/100", "Wrong teeth in the severed head.")
+	TEST_ASSERT_EQUAL(count_teeth(skrell.butchering_drops), "", "The headless body has teeth.")
+
+	head.attach(head_item)
+	TEST_ASSERT_EQUAL(count_teeth(skrell.butchering_drops), "95/100", "Wrong teeth after the head was reattached.")
+
+/// revive() puts a severed head back on without attach().
+/datum/unit_test/human/revive_returns_teeth/start()
+	var/mob/living/carbon/human/test_human = allocate(/mob/living/carbon/human)
+	var/datum/butchering_product/teeth/teeth = locate() in test_human.butchering_drops
+	teeth.amount = 27
+
+	var/datum/organ/external/head/head = test_human.get_organ(LIMB_HEAD)
+	head.droplimb(TRUE, TRUE, TRUE, FALSE)
+	test_human.revive()
+	TEST_ASSERT(!(head.status & ORGAN_DESTROYED), "revive() did not put the head back on")
+	TEST_ASSERT_EQUAL(count_teeth(test_human.butchering_drops), "27/32", "Wrong teeth after a beheaded human was revived.")
+
+/datum/unit_test/human/new_head_replaces_teeth/start()
+	var/mob/living/carbon/human/donor = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/recipient = allocate(/mob/living/carbon/human)
+	var/datum/butchering_product/teeth/teeth = locate() in donor.butchering_drops
+	teeth.amount = 27
+
+	var/datum/organ/external/head/head = recipient.get_organ(LIMB_HEAD)
+	head.explode()
+	var/datum/organ/external/head/donor_head = donor.get_organ(LIMB_HEAD)
+	head.attach(donor_head.droplimb(TRUE, TRUE, TRUE, FALSE))
+	TEST_ASSERT_EQUAL(count_teeth(recipient.butchering_drops), "27/32", "A new head did not replace the teeth of the one that was destroyed.")
