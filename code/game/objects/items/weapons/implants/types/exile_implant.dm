@@ -37,6 +37,10 @@
 	to_chat(imp_in, "<span class='notice'>You shiver as you feel a weak, unsettling film surround you.</span>")
 	imp_in.register_event(/event/moved, src, nameof(src::zBan()))
 
+/obj/item/weapon/implant/exile/handle_removal(mob/remover)
+	imp_in?.unregister_event(/event/moved, src, nameof(src::zBan()))
+	beenSpaced = FALSE
+
 /obj/item/weapon/implant/exile/proc/zBan(atom/movable/mover)
 	var/turf/T = get_turf(src)
 	var/datum/virtual_z/vz = T.get_virtual_z()
@@ -49,7 +53,11 @@
 
 /obj/item/weapon/implant/exile/proc/teleDeport()
 	to_chat(imp_in, "<span class='notice'>Your insides churn and your skin tingles. Something inside your body is emitting a low hum.</span>")
+	var/mob/living/exile = imp_in
 	spawn(10 SECONDS)
+		if(imp_in != exile) // Removed in the meantime
+			beingDeported = FALSE
+			return
 		var/turf/T = get_turf(src)
 		var/datum/virtual_z/vz = T.get_virtual_z()
 		if(vz == illegalV)
@@ -113,11 +121,12 @@
 		freeFromExile()
 
 /obj/item/weapon/implant/exile/proc/freeFromExile()
+	if(!imp_in)
+		return
 	playsound(imp_in, "sound/machines/notify.ogg", 100, 1)
 	to_chat(imp_in, "<span class='notice'>You feel a sudden shooting pain. The film-like sensation fades. Your implant has jaunted out of your body.</span>" )
-	imp_in.unregister_event(/event/moved, src, nameof(src::zBan()))
+	remove()
 	src.forceMove(siteOfImplant)
-	imp_in = null
 
 /obj/item/weapon/implantcase/exile
 	name = "glass case 'Exile'"
