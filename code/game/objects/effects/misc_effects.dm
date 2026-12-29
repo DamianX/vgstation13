@@ -40,6 +40,18 @@
 			return E
 	return null
 
+// Finds the counterpart in 'which' of a record from 'source', such as the security record that goes with a general one
+// People can share a name, so the ID decides. Returns null if there is no counterpart
+/obj/effect/datacore/proc/find_linked_record(var/datum/data/record/known, var/list/source, var/list/which)
+	var/datum/data/record/linked = find_record("id", known.fields["id"], which)
+	if (linked)
+		return linked
+	// Editing an ID only changes it on one of the records, so fall back on the name, unless the match belongs to a namesake
+	for (var/datum/data/record/R in which)
+		if (R.fields["name"] == known.fields["name"] && !find_record("id", R.fields["id"], source))
+			return R
+	return null
+
 /obj/effect/datacore/proc/find_general_record_by_name(var/target_name)
 	for(var/datum/data/record/E in general)
 		if(E.fields["name"] == target_name)

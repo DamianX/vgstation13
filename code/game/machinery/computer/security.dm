@@ -327,15 +327,11 @@ What a mess.*/
 
 			if ("Browse Record")
 				var/datum/data/record/R = locate(href_list["d_rec"])
-				var/S = locate(href_list["d_rec"])
 				if (!( data_core.general.Find(R) ))
 					temp = "Record Not Found!"
 				else
-					for(var/datum/data/record/E in data_core.security)
-						if ((E.fields["name"] == R.fields["name"] || E.fields["id"] == R.fields["id"]))
-							S = E
 					active1 = R
-					active2 = S
+					active2 = data_core.find_linked_record(R, data_core.general, data_core.security)
 					screen = 3
 
 /*			if ("Search Fingerprints")
@@ -550,10 +546,8 @@ What a mess.*/
 
 					if ("Delete Record (ALL) Execute")
 						if (active1)
-							for(var/datum/data/record/R in data_core.medical)
-								if ((R.fields["name"] == active1.fields["name"] || R.fields["id"] == active1.fields["id"]))
-									QDEL_NULL(R)
-								else
+							var/datum/data/record/M = data_core.find_linked_record(active1, data_core.general, data_core.medical)
+							QDEL_NULL(M)
 							QDEL_NULL(active1)
 						if (active2)
 							QDEL_NULL(active2)
