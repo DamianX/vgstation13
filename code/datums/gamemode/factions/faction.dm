@@ -130,7 +130,7 @@ var/list/factions_with_hud_icons = list()
 
 /datum/faction/proc/HandleRecruitedRole(var/datum/role/R)
 	ticker.mode.orphaned_roles.Remove(R)
-	members.Add(R)
+	members |= R
 	R.faction = src
 	update_faction_icons()
 
