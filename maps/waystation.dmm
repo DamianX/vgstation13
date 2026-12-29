@@ -28096,7 +28096,7 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/visible,
 /obj/machinery/door/airlock/glass_atmos{
 	name = "Distribution Loop";
-	req_one_access_txt = "11;24"
+	req_access_txt = "24"
 	},
 /obj/machinery/door/firedoor/border_only{
 	dir = 4;
@@ -71981,7 +71981,7 @@
 	},
 /obj/machinery/door/airlock/glass_atmos{
 	name = "Distribution Loop";
-	req_one_access_txt = "11;24"
+	req_access_txt = "24"
 	},
 /turf/simulated/floor{
 	dir = 5;
