@@ -120,6 +120,7 @@
 #include "tgui_parity_B.dm"
 #include "tgui_parity_C.dm"
 #include "timers.dm"
+#include "trade_probe.dm"
 #include "transform_spells.dm"
 #include "turretid.dm"
 #include "vault_mob_pausing.dm"
