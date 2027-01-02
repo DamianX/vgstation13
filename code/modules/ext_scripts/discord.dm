@@ -20,3 +20,8 @@
 
 	var/url = "[global.config.discord_url]?pass=[url_encode(global.config.discord_password)]&meta=[url_encode(meta)]&content=[url_encode(msg)]&ping=[ping ? "true" : "false"]"
 	world.Export(url)
+
+// The IRC bot is gone, but the live server's private copylogs.dm still calls this.
+// Remove once that copy no longer does.
+/proc/send2mainirc(var/msg)
+	return
